@@ -1,0 +1,765 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Programs | ACLEDA University</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'assets/css/programs.css' %}">
+    <link rel="icon" href="{% static 'assets/img/aub-logo.png' %}">
+
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="{% static 'assets/img/aub-white.png' %}" alt="AUB Logo" width="140">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="programs.html">Programs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#scholarship">Scholarship</a></li>
+                    <li class="nav-item"><a class="nav-link" href="track-application.html">Track Application</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#about">About Us</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-apply-nav" href="./application-form.html">Apply Now</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Programs Header -->
+    <section class="programs-header">
+        <div class="container">
+            <h1>Academic Programs</h1>
+            <p>Discover our comprehensive range of bachelor's and associate degree programs designed to prepare you for success in today's competitive business world.</p>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="container">
+        <div class="filter-section">
+            <div class="row">
+                <div class="col-lg-8">
+                    <!-- Search Box -->
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="programSearch" placeholder="Search programs by name, faculty, or keyword...">
+                    </div>
+                    
+                    <!-- Degree Filter -->
+                    <div class="filter-tabs">
+                        <div class="filter-tab active" data-filter="all">All Programs</div>
+                        <div class="filter-tab" data-filter="bachelor">Bachelor's Degrees</div>
+                        <div class="filter-tab" data-filter="associate">Associate Degrees</div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <!-- Quick Stats -->
+                    <div class="text-center mt-4 mt-lg-0">
+                        <div class="display-4 fw-bold" style="color: var(--aub-blue);" id="totalPrograms">23</div>
+                        <div class="text-muted">Programs Available</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Faculty Filter -->
+            <div class="faculty-filter">
+                <div class="faculty-chip active" data-faculty="all">All Faculties</div>
+                <div class="faculty-chip" data-faculty="finance">Finance & Accounting</div>
+                <div class="faculty-chip" data-faculty="business">Business & Management</div>
+                <div class="faculty-chip" data-faculty="technology">Technology & Engineering</div>
+                <div class="faculty-chip" data-faculty="languages">Languages & Humanities</div>
+                <div class="faculty-chip" data-faculty="law">Law & Economics</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Container -->
+    <section class="programs-container">
+        <div class="container">
+            <!-- Results Info -->
+            <div class="results-info">
+                <div class="results-count">
+                    Showing <span id="showingCount">0</span> of <span id="totalCount">0</span> programs
+                </div>
+                <div class="sort-options">
+                    <select id="sortSelect">
+                        <option value="name">Sort by: Program Name</option>
+                        <option value="tuition-low">Tuition: Low to High</option>
+                        <option value="tuition-high">Tuition: High to Low</option>
+                        <option value="degree">Degree Type</option>
+                        <option value="faculty">Faculty</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Programs Grid -->
+            <div class="row g-4" id="programsGrid">
+                <!-- Programs will be loaded here by JavaScript -->
+            </div>
+            
+            <!-- No Results Message -->
+            <div id="noResults" class="no-results" style="display: none;">
+                <i class="fas fa-search"></i>
+                <h4>No programs found</h4>
+                <p>Try adjusting your search or filter to find what you're looking for.</p>
+                <button class="btn-program" style="width: auto; display: inline-block;" onclick="resetFilters()">
+                    <i class="fas fa-redo me-2"></i>Reset Filters
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Comparison Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Program Comparison</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="program-card h-100 text-center">
+                        <h3 class="program-title">Bachelor's Degree</h3>
+                        <div class="program-details">
+                            <p><i class="fas fa-clock"></i> <strong>Duration:</strong> 4 years</p>
+                            <p><i class="fas fa-graduation-cap"></i> <strong>Credits:</strong> 120-140 credits</p>
+                            <p><i class="fas fa-certificate"></i> <strong>Award:</strong> Bachelor of Science/Business</p>
+                            <p><i class="fas fa-briefcase"></i> <strong>Career Level:</strong> Management & Leadership</p>
+                            <p><i class="fas fa-dollar-sign"></i> <strong>Tuition Range:</strong> $1,100 - $1,600/year</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="program-card h-100 text-center">
+                        <h3 class="program-title">Associate Degree</h3>
+                        <div class="program-details">
+                            <p><i class="fas fa-clock"></i> <strong>Duration:</strong> 2 years</p>
+                            <p><i class="fas fa-graduation-cap"></i> <strong>Credits:</strong> 60-70 credits</p>
+                            <p><i class="fas fa-certificate"></i> <strong>Award:</strong> Associate of Science/Business</p>
+                            <p><i class="fas fa-briefcase"></i> <strong>Career Level:</strong> Entry & Technical Roles</p>
+                            <p><i class="fas fa-dollar-sign"></i> <strong>Tuition Range:</strong> $800 - $900/year</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-5" style="background: linear-gradient(135deg, var(--aub-blue) 0%, #2a4a7a 100%);">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h2 class="text-white">Ready to Start Your Journey?</h2>
+                    <p class="text-white opacity-75">Find the perfect program and apply today. Our admissions team is ready to help you through the process.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="./application-form.html" class="btn btn-program" style="background: var(--aub-gold); color: var(--aub-blue); border: none;">
+                        <i class="fas fa-paper-plane me-2"></i>Apply Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="about">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5>About ACLEDA University</h5>
+                    <p>ACLEDA University of Business is dedicated to providing high-quality education in business,
+                        finance, and technology to empower the next generation of Cambodian leaders.</p>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> #1397, Phnom Penh-Hanoi Friendship Blvd., Phum
+                        Anlong Kngan, Sangkat Khmuonh, Khan Saensokh, Phnom Penh.</p>
+                </div>
+                <div class="col-lg-2 mb-4">
+                    <h5>Quick Links</h5>
+                    <a href="#home">Home</a>
+                    <a href="#programs">Programs</a>
+                    <a href="#scholarship">Scholarships</a>
+                    <a href="track-application.html">Track Application</a>
+                    <a href="#about">Contact Us</a>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5>Academic Faculties</h5>
+                    <a href="#">Finance & Accounting</a>
+                    <a href="#">Business & Management</a>
+                    <a href="#">Technology & Engineering</a>
+                    <a href="#">Languages & Humanities</a>
+                    <a href="#">Law & Economics</a>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5>Contact Admission</h5>
+                    <a href="tel:+85523999999"><i class="fas fa-phone me-2"></i> 023 999 999</a>
+                    <a href="mailto:admission@aub.edu.kh"><i class="fas fa-envelope me-2"></i> admission@aub.edu.kh</a>
+                    <a href="https://www.aub.edu.kh/tc/eng/"><i class="fas fa-globe me-2"></i> www.aub.edu.kh</a>
+                    <div class="mt-3 d-flex">
+                        <a href="#" class="me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="https://t.me//darapheav" class="me-3"><i class="fab fa-telegram fa-lg"></i></a>
+                        <a href="#"><i class="fab fa-linkedin fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ACLEDA University of Business. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Quick Apply Modal -->
+    <div class="quick-apply-modal" id="quickApplyModal">
+        <div class="modal-content">
+            <h3 id="modalProgramTitle" style="color: var(--aub-blue); margin-bottom: 20px;"></h3>
+            <p id="modalProgramDetails" class="text-muted mb-4"></p>
+            
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle me-2"></i>
+                You will be redirected to the application form with this program pre-selected.
+            </div>
+            
+            <div class="d-flex gap-3 mt-4">
+                <button class="btn-program" onclick="proceedToApplication()">
+                    <i class="fas fa-paper-plane me-2"></i>Continue to Application
+                </button>
+                <button class="btn btn-secondary" onclick="closeModal()" style="background: #6c757d; border: none;">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Program Data
+        const programsData = [
+            // Bachelor Degrees - Finance & Accounting
+            { 
+                id: 1, 
+                degree: "Bachelor", 
+                title: "Finance and Banking", 
+                tuition: 1400, 
+                tuitionDisplay: "$1,400/year",
+                duration: "4 years", 
+                faculty: "finance", 
+                facultyName: "Finance & Accounting",
+                description: "Master financial management, investment strategies, and banking operations."
+            },
+            { 
+                id: 2, 
+                degree: "Bachelor", 
+                title: "Risk Management and Insurance", 
+                tuition: 1350, 
+                tuitionDisplay: "$1,350/year",
+                duration: "4 years", 
+                faculty: "finance", 
+                facultyName: "Finance & Accounting",
+                description: "Learn to identify, assess, and mitigate financial risks in business."
+            },
+            { 
+                id: 3, 
+                degree: "Bachelor", 
+                title: "Accounting", 
+                tuition: 1200, 
+                tuitionDisplay: "$1,200/year",
+                duration: "4 years", 
+                faculty: "finance", 
+                facultyName: "Finance & Accounting",
+                description: "Develop expertise in financial reporting, auditing, and taxation."
+            },
+            
+            // Bachelor Degrees - Business & Management
+            { 
+                id: 4, 
+                degree: "Bachelor", 
+                title: "International Business", 
+                tuition: 1300, 
+                tuitionDisplay: "$1,300/year",
+                duration: "4 years", 
+                faculty: "business", 
+                facultyName: "Business & Management",
+                description: "Prepare for global business operations and cross-cultural management."
+            },
+            { 
+                id: 5, 
+                degree: "Bachelor", 
+                title: "Supply Chain Management and Logistics", 
+                tuition: 1300, 
+                tuitionDisplay: "$1,300/year",
+                duration: "4 years", 
+                faculty: "business", 
+                facultyName: "Business & Management",
+                description: "Master logistics, procurement, and supply chain optimization."
+            },
+            { 
+                id: 6, 
+                degree: "Bachelor", 
+                title: "Marketing", 
+                tuition: 1250, 
+                tuitionDisplay: "$1,250/year",
+                duration: "4 years", 
+                faculty: "business", 
+                facultyName: "Business & Management",
+                description: "Learn digital marketing, consumer behavior, and brand management."
+            },
+            { 
+                id: 7, 
+                degree: "Bachelor", 
+                title: "Business and Enterprise Management", 
+                tuition: 1350, 
+                tuitionDisplay: "$1,350/year",
+                duration: "4 years", 
+                faculty: "business", 
+                facultyName: "Business & Management",
+                description: "Develop entrepreneurial skills and business leadership abilities."
+            },
+            
+            // Bachelor Degrees - Technology & Engineering
+            { 
+                id: 8, 
+                degree: "Bachelor", 
+                title: "Financial Technology", 
+                tuition: 1500, 
+                tuitionDisplay: "$1,500/year",
+                duration: "4 years", 
+                faculty: "technology", 
+                facultyName: "Technology & Engineering",
+                description: "Combine finance with technology for digital banking innovation."
+            },
+            { 
+                id: 9, 
+                degree: "Bachelor", 
+                title: "Business Information Technology", 
+                tuition: 1450, 
+                tuitionDisplay: "$1,450/year",
+                duration: "4 years", 
+                faculty: "technology", 
+                facultyName: "Technology & Engineering",
+                description: "Bridge business needs with IT solutions and systems management."
+            },
+            { 
+                id: 10, 
+                degree: "Bachelor", 
+                title: "Computer Science and Engineering", 
+                tuition: 1600, 
+                tuitionDisplay: "$1,600/year",
+                duration: "4 years", 
+                faculty: "technology", 
+                facultyName: "Technology & Engineering",
+                description: "Master software development, algorithms, and computer systems."
+            },
+            { 
+                id: 11, 
+                degree: "Bachelor", 
+                title: "Data Science", 
+                tuition: 1600, 
+                tuitionDisplay: "$1,600/year",
+                duration: "4 years", 
+                faculty: "technology", 
+                facultyName: "Technology & Engineering",
+                description: "Learn data analysis, machine learning, and business intelligence."
+            },
+            
+            // Bachelor Degrees - Languages & Humanities
+            { 
+                id: 12, 
+                degree: "Bachelor", 
+                title: "English for Business Communication", 
+                tuition: 1100, 
+                tuitionDisplay: "$1,100/year",
+                duration: "4 years", 
+                faculty: "languages", 
+                facultyName: "Languages & Humanities",
+                description: "Develop professional English communication skills for business."
+            },
+            { 
+                id: 13, 
+                degree: "Bachelor", 
+                title: "Teaching English as a Foreign Language", 
+                tuition: 1100, 
+                tuitionDisplay: "$1,100/year",
+                duration: "4 years", 
+                faculty: "languages", 
+                facultyName: "Languages & Humanities",
+                description: "Prepare for English teaching careers in international settings."
+            },
+            { 
+                id: 14, 
+                degree: "Bachelor", 
+                title: "English for Translation and Interpreting", 
+                tuition: 1150, 
+                tuitionDisplay: "$1,150/year",
+                duration: "4 years", 
+                faculty: "languages", 
+                facultyName: "Languages & Humanities",
+                description: "Master translation and interpreting skills for professional settings."
+            },
+            
+            // Bachelor Degrees - Law & Economics
+            { 
+                id: 15, 
+                degree: "Bachelor", 
+                title: "Law", 
+                tuition: 1400, 
+                tuitionDisplay: "$1,400/year",
+                duration: "4 years", 
+                faculty: "law", 
+                facultyName: "Law & Economics",
+                description: "Study legal principles, business law, and regulatory frameworks."
+            },
+            { 
+                id: 16, 
+                degree: "Bachelor", 
+                title: "Business Economics", 
+                tuition: 1300, 
+                tuitionDisplay: "$1,300/year",
+                duration: "4 years", 
+                faculty: "law", 
+                facultyName: "Law & Economics",
+                description: "Apply economic theory to business decision-making and strategy."
+            },
+            
+            // Associate Degrees - Finance & Accounting
+            { 
+                id: 17, 
+                degree: "Associate", 
+                title: "Finance and Banking", 
+                tuition: 900, 
+                tuitionDisplay: "$900/year",
+                duration: "2 years", 
+                faculty: "finance", 
+                facultyName: "Finance & Accounting",
+                description: "Gain foundational knowledge in banking operations and finance."
+            },
+            { 
+                id: 18, 
+                degree: "Associate", 
+                title: "Accounting", 
+                tuition: 850, 
+                tuitionDisplay: "$850/year",
+                duration: "2 years", 
+                faculty: "finance", 
+                facultyName: "Finance & Accounting",
+                description: "Learn basic accounting principles and bookkeeping skills."
+            },
+            { 
+                id: 19, 
+                degree: "Associate", 
+                title: "Insurance", 
+                tuition: 900, 
+                tuitionDisplay: "$900/year",
+                duration: "2 years", 
+                faculty: "finance", 
+                facultyName: "Finance & Accounting",
+                description: "Understand insurance products, risk assessment, and sales."
+            },
+            
+            // Associate Degrees - Business & Management
+            { 
+                id: 20, 
+                degree: "Associate", 
+                title: "Logistics", 
+                tuition: 850, 
+                tuitionDisplay: "$850/year",
+                duration: "2 years", 
+                faculty: "business", 
+                facultyName: "Business & Management",
+                description: "Learn logistics operations, inventory management, and distribution."
+            },
+            { 
+                id: 21, 
+                degree: "Associate", 
+                title: "Export-Import Management", 
+                tuition: 850, 
+                tuitionDisplay: "$850/year",
+                duration: "2 years", 
+                faculty: "business", 
+                facultyName: "Business & Management",
+                description: "Master international trade procedures and documentation."
+            },
+            { 
+                id: 22, 
+                degree: "Associate", 
+                title: "Marketing", 
+                tuition: 850, 
+                tuitionDisplay: "$850/year",
+                duration: "2 years", 
+                faculty: "business", 
+                facultyName: "Business & Management",
+                description: "Learn fundamental marketing concepts and sales techniques."
+            },
+            
+            // Associate Degrees - Languages & Humanities
+            { 
+                id: 23, 
+                degree: "Associate", 
+                title: "English", 
+                tuition: 800, 
+                tuitionDisplay: "$800/year",
+                duration: "2 years", 
+                faculty: "languages", 
+                facultyName: "Languages & Humanities",
+                description: "Develop English language proficiency for business communication."
+            }
+        ];
+
+        let currentFilter = 'all';
+        let currentFaculty = 'all';
+        let currentSearch = '';
+        let currentSort = 'name';
+        let selectedProgram = null;
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTotalPrograms();
+            renderPrograms();
+            setupEventListeners();
+        });
+
+        // Update total programs count
+        function updateTotalPrograms() {
+            document.getElementById('totalPrograms').textContent = programsData.length;
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Filter tabs
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    currentFilter = this.getAttribute('data-filter');
+                    renderPrograms();
+                });
+            });
+
+            // Faculty filter
+            document.querySelectorAll('.faculty-chip').forEach(chip => {
+                chip.addEventListener('click', function() {
+                    document.querySelectorAll('.faculty-chip').forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                    currentFaculty = this.getAttribute('data-faculty');
+                    renderPrograms();
+                });
+            });
+
+            // Search input
+            const searchInput = document.getElementById('programSearch');
+            let searchTimeout;
+            searchInput.addEventListener('input', function() {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    currentSearch = this.value.toLowerCase();
+                    renderPrograms();
+                }, 300);
+            });
+
+            // Sort select
+            document.getElementById('sortSelect').addEventListener('change', function() {
+                currentSort = this.value;
+                renderPrograms();
+            });
+
+            // Close modal on background click
+            document.getElementById('quickApplyModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+        }
+
+        // Filter programs based on current criteria
+        function filterPrograms() {
+            let filtered = [...programsData];
+
+            // Apply degree filter
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(program => 
+                    program.degree.toLowerCase() === currentFilter.toLowerCase()
+                );
+            }
+
+            // Apply faculty filter
+            if (currentFaculty !== 'all') {
+                filtered = filtered.filter(program => program.faculty === currentFaculty);
+            }
+
+            // Apply search filter
+            if (currentSearch) {
+                filtered = filtered.filter(program => 
+                    program.title.toLowerCase().includes(currentSearch) ||
+                    program.facultyName.toLowerCase().includes(currentSearch) ||
+                    program.description.toLowerCase().includes(currentSearch)
+                );
+            }
+
+            // Apply sorting
+            filtered.sort((a, b) => {
+                switch(currentSort) {
+                    case 'name':
+                        return a.title.localeCompare(b.title);
+                    case 'tuition-low':
+                        return a.tuition - b.tuition;
+                    case 'tuition-high':
+                        return b.tuition - a.tuition;
+                    case 'degree':
+                        return a.degree.localeCompare(b.degree);
+                    case 'faculty':
+                        return a.facultyName.localeCompare(b.facultyName);
+                    default:
+                        return 0;
+                }
+            });
+
+            return filtered;
+        }
+
+        // Render programs to the grid
+        function renderPrograms() {
+            const programsGrid = document.getElementById('programsGrid');
+            const noResults = document.getElementById('noResults');
+            const showingCount = document.getElementById('showingCount');
+            const totalCount = document.getElementById('totalCount');
+            
+            const filteredPrograms = filterPrograms();
+            
+            // Update counters
+            showingCount.textContent = filteredPrograms.length;
+            totalCount.textContent = programsData.length;
+            
+            // Show/hide no results message
+            if (filteredPrograms.length === 0) {
+                programsGrid.innerHTML = '';
+                noResults.style.display = 'block';
+            } else {
+                noResults.style.display = 'none';
+                
+                // Clear and render programs
+                programsGrid.innerHTML = '';
+                
+                filteredPrograms.forEach(program => {
+                    const badgeClass = program.degree === "Bachelor" ? "bachelor-badge" : "associate-badge";
+                    const badgeText = program.degree === "Bachelor" ? "Bachelor Degree" : "Associate Degree";
+                    
+                    const card = document.createElement('div');
+                    card.className = 'col-lg-4 col-md-6';
+                    card.innerHTML = `
+                        <div class="program-card">
+                            <div class="${badgeClass} degree-badge">${badgeText}</div>
+                            <div class="program-faculty">${program.facultyName}</div>
+                            <h4 class="program-title">${program.title}</h4>
+                            <div class="program-details">
+                                <p><i class="fas fa-clock"></i> <strong>Duration:</strong> ${program.duration}</p>
+                                <p><i class="fas fa-dollar-sign"></i> <strong>Tuition Fee:</strong> ${program.tuitionDisplay}</p>
+                                <p><i class="fas fa-info-circle"></i> ${program.description}</p>
+                            </div>
+                            <button class="btn-program" onclick="openQuickApplyModal(${program.id})">
+                                <i class="fas fa-paper-plane me-2"></i>Apply Now
+                            </button>
+                        </div>
+                    `;
+                    
+                    programsGrid.appendChild(card);
+                });
+            }
+        }
+
+        // Open quick apply modal
+        function openQuickApplyModal(programId) {
+            const program = programsData.find(p => p.id === programId);
+            if (!program) return;
+            
+            selectedProgram = program;
+            
+            document.getElementById('modalProgramTitle').textContent = program.title;
+            document.getElementById('modalProgramDetails').innerHTML = `
+                <strong>${program.degree} Degree</strong> | ${program.duration} | ${program.tuitionDisplay}<br>
+                Faculty: ${program.facultyName}
+            `;
+            
+            document.getElementById('quickApplyModal').style.display = 'flex';
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('quickApplyModal').style.display = 'none';
+            selectedProgram = null;
+        }
+
+        // Proceed to application form
+        function proceedToApplication() {
+            if (selectedProgram) {
+                // Save selected program to localStorage for the application form
+                localStorage.setItem('selectedProgram', JSON.stringify(selectedProgram));
+                // Redirect to application form
+                window.location.href = './application-form.html';
+            }
+        }
+
+        // Reset all filters
+        function resetFilters() {
+            // Reset filter tabs
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.getAttribute('data-filter') === 'all') {
+                    tab.classList.add('active');
+                }
+            });
+            
+            // Reset faculty chips
+            document.querySelectorAll('.faculty-chip').forEach(chip => {
+                chip.classList.remove('active');
+                if (chip.getAttribute('data-faculty') === 'all') {
+                    chip.classList.add('active');
+                }
+            });
+            
+            // Reset search
+            document.getElementById('programSearch').value = '';
+            
+            // Reset sort
+            document.getElementById('sortSelect').value = 'name';
+            
+            // Reset state variables
+            currentFilter = 'all';
+            currentFaculty = 'all';
+            currentSearch = '';
+            currentSort = 'name';
+            
+            // Re-render programs
+            renderPrograms();
+        }
+
+        // Filter by faculty from footer links
+        function filterByFaculty(faculty) {
+            event.preventDefault();
+            
+            // Update faculty chips
+            document.querySelectorAll('.faculty-chip').forEach(chip => {
+                chip.classList.remove('active');
+                if (chip.getAttribute('data-faculty') === faculty) {
+                    chip.classList.add('active');
+                }
+            });
+            
+            // Set faculty filter
+            currentFaculty = faculty;
+            
+            // Re-render programs
+            renderPrograms();
+            
+            // Scroll to programs section
+            document.querySelector('.programs-container').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

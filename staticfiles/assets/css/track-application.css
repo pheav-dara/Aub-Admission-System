@@ -1,0 +1,367 @@
+:root {
+    --aub-blue: #1b3452;
+    --aub-gold: #f2c010;
+    --light-blue: #f0f7ff;
+    --dark-blue: #0a1f3d;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8f9fa;
+}
+
+.navbar {
+    background-color: var(--aub-blue);
+    padding: 15px 0;
+}
+
+.nav-link {
+    color: #fff !important;
+    font-weight: 500;
+    padding: 8px 15px !important;
+    transition: all 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--aub-gold) !important;
+}
+
+.btn-apply-nav {
+    background-color: var(--aub-gold);
+    color: var(--aub-blue);
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 6px;
+    transition: all 0.3s;
+}
+
+.btn-apply-nav:hover {
+    background-color: #e0b420;
+    transform: translateY(-2px);
+}
+
+/* Tracking Page Specific Styles */
+.tracking-header {
+    background: linear-gradient(135deg, var(--aub-blue) 0%, #2a4a7a 100%);
+    color: white;
+    padding: 60px 0 30px;
+    margin-top: -76px;
+    padding-top: 100px;
+    text-align: center;
+}
+
+.tracking-header h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.tracking-header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.tracking-container {
+    max-width: 900px;
+    margin: -40px auto 0;
+    position: relative;
+    z-index: 10;
+}
+
+.tracking-card {
+    background: white;
+    border-radius: 20px;
+    margin-top: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    margin-bottom: 60px;
+}
+
+.tracking-icon {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, var(--aub-gold), #e0b420);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 30px;
+    font-size: 2.5rem;
+    color: var(--aub-blue);
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--aub-blue);
+    margin-bottom: 8px;
+}
+
+.form-control-lg {
+    padding: 15px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.form-control-lg:focus {
+    border-color: var(--aub-blue);
+    box-shadow: 0 0 0 3px rgba(27, 52, 82, 0.1);
+}
+
+.btn-track {
+    background: linear-gradient(135deg, var(--aub-blue), #2a4a7a);
+    color: white;
+    font-weight: 600;
+    padding: 15px 40px;
+    border-radius: 12px;
+    border: none;
+    font-size: 1.1rem;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+.btn-track:hover {
+    background: linear-gradient(135deg, var(--aub-gold), #e0b420);
+    color: var(--aub-blue);
+    transform: translateY(-2px);
+}
+
+/* Status Display */
+.status-display {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.status-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    margin-top: 30px;
+    border-left: 5px solid var(--aub-blue);
+}
+
+.status-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.status-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+    font-size: 1.5rem;
+}
+
+.status-icon.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-icon.approved {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-icon.review {
+    background: #cce5ff;
+    color: #004085;
+}
+
+.status-icon.rejected {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.status-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--aub-blue);
+    margin: 0;
+}
+
+.status-details {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.detail-item {
+    display: flex;
+    margin-bottom: 15px;
+    align-items: center;
+}
+
+.detail-label {
+    font-weight: 600;
+    color: var(--aub-blue);
+    min-width: 150px;
+}
+
+.detail-value {
+    color: #555;
+    flex: 1;
+}
+
+.timeline {
+    margin-top: 30px;
+    padding-left: 20px;
+    border-left: 3px solid var(--aub-gold);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+}
+
+.timeline-item:before {
+    content: '';
+    position: absolute;
+    left: -26px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--aub-gold);
+    border: 3px solid white;
+}
+
+.timeline-item.active:before {
+    background: var(--aub-blue);
+}
+
+.timeline-date {
+    font-weight: 600;
+    color: var(--aub-blue);
+    margin-bottom: 5px;
+}
+
+.timeline-text {
+    color: #666;
+}
+
+/* FAQ Section */
+.faq-section {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    margin-top: 30px;
+}
+
+.faq-title {
+    color: var(--aub-blue);
+    font-weight: 700;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.faq-item {
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 20px;
+}
+
+.faq-question {
+    color: var(--aub-blue);
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.faq-answer {
+    color: #666;
+    margin-top: 10px;
+    display: none;
+}
+
+.faq-item.active .faq-answer {
+    display: block;
+}
+
+/* Footer */
+footer {
+    background: var(--dark-blue);
+    color: white;
+    padding: 60px 0 30px;
+    margin-top: 60px;
+}
+
+footer h5 {
+    color: var(--aub-gold);
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+footer a {
+    color: #ddd;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 10px;
+    transition: all 0.3s;
+}
+
+footer a:hover {
+    color: var(--aub-gold);
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    margin-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #aaa;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .tracking-header {
+        padding: 120px 0 40px;
+    }
+
+    .tracking-header h1 {
+        font-size: 2.2rem;
+    }
+
+    .tracking-card {
+        padding: 25px;
+        margin: 0 15px -40px;
+    }
+
+    .detail-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .detail-label {
+        min-width: auto;
+        margin-bottom: 5px;
+    }
+}

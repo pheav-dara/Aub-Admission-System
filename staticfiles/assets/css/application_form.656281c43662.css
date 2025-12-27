@@ -1,0 +1,251 @@
+:root {
+    --aub-blue: #1b3452;
+    --aub-gold: #cba02d;
+    --bg-color: #f4f6f9;
+}
+
+body {
+    font-family: 'Poppins', 'Battambang', sans-serif;
+    background-color: var(--bg-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Card Container */
+.form-container {
+    background: #fff;
+    width: 100%;
+    max-width: 1100px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    position: relative;
+}
+
+/* Header */
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    color: var(--aub-blue);
+}
+
+.header-logo h2 {
+    font-weight: 700;
+    margin: 0;
+}
+
+/* --- STEPPER (Fixed Logic) --- */
+.stepper-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    padding: 0 15px;
+}
+
+/* The Gray Background Line */
+.stepper-line-bg {
+    position: absolute;
+    top: 20px;
+    left: 50px;
+    /* Half of circle width + margin */
+    right: 50px;
+    height: 4px;
+    background: #e0e0e0;
+    z-index: 1;
+}
+
+/* The Blue Progress Line */
+.stepper-line-progress {
+    position: absolute;
+    top: 20px;
+    left: 50px;
+    height: 4px;
+    background: var(--aub-blue);
+    width: 0%;
+    /* JS updates this */
+    z-index: 2;
+    transition: width 0.4s ease;
+}
+
+.stepper-item {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 80px;
+}
+
+.step-circle {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #e0e0e0;
+    color: #999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    margin-bottom: 10px;
+    transition: 0.3s;
+}
+
+.stepper-item.active .step-circle {
+    border-color: var(--aub-blue);
+    background: var(--aub-blue);
+    color: #fff;
+    transform: scale(1.1);
+}
+
+.stepper-item.completed .step-circle {
+    background: var(--aub-gold);
+    border-color: var(--aub-gold);
+    color: var(--aub-blue);
+}
+
+.step-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #999;
+    text-align: center;
+}
+
+.stepper-item.active .step-label {
+    color: var(--aub-blue);
+}
+
+/* Form Labels & Inputs */
+.form-section-title {
+    color: var(--aub-blue);
+    font-family: 'Battambang', sans-serif;
+    font-weight: 700;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.form-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #444;
+    font-family: 'Battambang', sans-serif;
+}
+
+.form-control,
+.form-select {
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--aub-blue);
+    box-shadow: 0 0 0 3px rgba(27, 52, 82, 0.1);
+}
+
+/* Buttons */
+.btn-nav {
+    min-width: 120px;
+    border-radius: 50px;
+    padding: 10px 25px;
+    font-weight: 600;
+}
+
+.btn-prev {
+    background: #e9ecef;
+    color: #555;
+    border: none;
+}
+
+.btn-next {
+    background: var(--aub-blue);
+    color: #fff;
+    border: none;
+}
+
+.btn-next:hover {
+    background: #335f99;
+    color: white;
+}
+
+.btn-submit {
+    background: var(--aub-gold);
+    color: var(--aub-blue);
+    font-weight: 800;
+    border: none;
+}
+
+.btn-submit:hover {
+    background: rgb(231, 175, 31)
+}
+
+/* Step Visibility */
+.form-step {
+    display: none;
+    animation: fadeIn 0.4s;
+}
+
+.form-step.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media screen and (max-width: 821px) {
+    .stepper-line-progress {
+        position: absolute;
+        top: 20px;
+        left: 50px;
+        /* Half of circle width + margin */
+        right: 50px;
+        width: 20px !important;
+        height: 4px;
+        background: #e0e0e0;
+        z-index: 1;
+    }
+
+}
+
+
+.modal {
+    display: none;
+}
+
+.modal.show {
+    display: block;
+}
+
+.invalid-feedback {
+    display: none;
+    width: 100%;
+    margin-top: 0.25rem;
+    font-size: 0.875em;
+    color: #dc3545;
+}
+
+.is-invalid ~ .invalid-feedback {
+    display: block;
+}
+
+.is-invalid {
+    border-color: #dc3545 !important;
+}
+

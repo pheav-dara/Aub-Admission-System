@@ -1,0 +1,468 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admission Form | ACLEDA University</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'assets/css/application_form.css' %}">
+    <link rel="icon" href="{% static 'assets/img/aub-logo.png' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/application_form.css' %}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+</head>
+
+<body>
+
+    <div class="form-container">
+
+        <div class="header-logo">
+            <img src="{% static 'assets/img/aub-blue.png' %}" alt="ACLEDA University Logo" width="150">
+        </div>
+
+        <div class="stepper-wrapper">
+            <div class="stepper-line-bg"></div>
+            <div class="stepper-line-progress" id="progressLine"></div>
+
+            <div class="stepper-item active" id="stepIndicator1">
+                <div class="step-circle">1</div>
+                <div class="step-label">Register<br>ចុះឈ្មោះ</div>
+            </div>
+            <div class="stepper-item" id="stepIndicator2">
+                <div class="step-circle">2</div>
+                <div class="step-label">Student<br>និស្សិត</div>
+            </div>
+            <div class="stepper-item" id="stepIndicator3">
+                <div class="step-circle">3</div>
+                <div class="step-label">Address<br>អាសយដ្ឋាន</div>
+            </div>
+            <div class="stepper-item" id="stepIndicator4">
+                <div class="step-circle">4</div>
+                <div class="step-label">Education<br>ការសិក្សា</div>
+            </div>
+            <div class="stepper-item" id="stepIndicator5">
+                <div class="step-circle">5</div>
+                <div class="step-label">Docs/Pay<br>ឯកសារ</div>
+            </div>
+        </div>
+
+        <form id="enrollmentForm">
+
+            <div class="form-step active" id="step1">
+                <h4 class="form-section-title">ព័ត៌មានចុះឈ្មោះ / Register Information</h4>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">កម្រិតសញ្ញាបត្រ / Degree <span class="text-danger">*</span></label>
+                        <select class="form-select" required id="degreeSelect">
+                            <option selected disabled value="">Select Degree...</option>
+                            <option value="Bachelor">Bachelor Degree</option>
+                            <option value="Associate">Associate Degree</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">ជំនាញ / Major <span class="text-danger">*</span></label>
+                        <select class="form-select" required id="majorSelect" name="major">
+                            <option selected disabled value="">(Select Major)</option>
+                            <option value="Finance and Banking">Finance and Banking</option>
+                            <option value="Risk Management and Insurance">Risk Management and Insurance</option>
+                            <option value="International Business">International Business</option>
+                            <option value="Supply Chain Management and Logistics">Supply Chain Management and Logistics
+                            </option>
+                            <option value="Financial Technology">Financial Technology</option>
+                            <option value="Business Information Technology">Business Information Technology</option>
+                            <option value="Accounting">Accounting</option>
+                            <option value="English for Business Communication">English for Business Communication
+                            </option>
+                            <option value="Teaching English as a Foreign Language">Teaching English as a Foreign
+                                Language</option>
+                            <option value="English for Translation and Interpreting">English for Translation and
+                                Interpreting</option>
+                            <option value="Computer Science and Engineering">Computer Science and Engineering</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Law">Law</option>
+                            <option value="Business Economics">Business Economics</option>
+                            <option value="Business and Enterprise Management">Business and Enterprise Management
+                            </option>
+                            <option value="Data Science">Data Science</option>
+                        </select>
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label">វេនសិក្សា / Shift <span class="text-danger">*</span></label>
+                        <select class="form-select" required>
+                            <option selected disabled value="">Select Shift...</option>
+                            <option>Morning-M1 (8:00 AM - 11:00 AM)</option>
+                            <option>Morning Afternoon (11:00 AM - 2:00 PM)</option>
+                            <option>Afternoon (2:15 PM - 5:15 PM)</option>
+                            <option>Evening (5:30 PM - 8:30 PM)</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12 mt-4">
+                        <h6 class="text-muted mb-3 fw-bold h6" style="font-family: 'Battambang';">ព័ត៌មានប្រលងចូល /
+                            Entrance Information</h6>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" id="subject1Label">Subject 1</label>
+                        <select class="form-select" id="subject1Select">
+                            <option value="">Please select a major first</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" id="subject2Label">Subject 2</label>
+                        <select class="form-select" id="subject2Select">
+                            <option value="">Please select a major first</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rest of the form steps remain the same -->
+            <div class="form-step" id="step2">
+                <h4 class="form-section-title">ព័ត៌មាននិស្សិត / Student Information</h4>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label" ​ id="firstName-khmer">នាមត្រកូល<span
+                                class="text-danger">*</span></label>
+                        <input type="text" class="form-control" placeholder="e.g. ភាវ">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" id="lastName-khmer">នាម<span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" placeholder="e.g. តារា">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">First Name<span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" placeholder="e.g. PHEAV">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Last Name<span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" placeholder="e.g. DARA">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">ភេទ / Sex <span class="text-danger">*</span></label>
+                        <select class="form-select">
+                            <option value="M">ប្រុស / Male</option>
+                            <option value="F">ស្រី / Female</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">ថ្ងៃខែឆ្នាំកំណើត / Date of Birth <span
+                                class="text-danger">*</span></label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">សញ្ជាតិ / Nationality</label>
+                        <input type="text" class="form-control" value="Cambodian">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">តេឡេក្រាម / Telegram</label>
+                        <input type="text" class="form-control" placeholder="@username or 0966188434">
+                    </div>
+                    <div class="col-md-6"></div>
+                    <div class="col-md-6">
+                        <label class="form-label">ឪពុកឈ្មោះ / Father Name</label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">ម្ដាយឈ្មោះ / Mother Name</label>
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-step" id="step3">
+                <h4 class="form-section-title">អាស័យដ្ឋានបច្ចុប្បន្ន / Current Address</h4>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">ប្រទេស / Country</label>
+                        <select class="form-select" id="country">
+                            <option selected>Cambodia</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">រាជធានី-ខេត្ត / Province <span class="text-danger">*</span></label>
+                        <select class="form-select" id="province">
+                            <option selected disabled value="">Select Province...</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">ស្រុក-ខណ្ឌ / District <span class="text-danger">*</span></label>
+                        <select class="form-select" id="district" disabled>
+                            <option selected disabled value="">Select District...</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">ឃុំ-សង្កាត់ / Commune <span class="text-danger">*</span></label>
+                        <select class="form-select" id="commune" disabled>
+                            <option selected disabled value="">Select Commune...</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">ភូមិ / Village <span class="text-danger">*</span></label>
+                        <select class="form-select" id="village" disabled>
+                            <option selected disabled value="">Select Village...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <h4 class="form-section-title mt-4">អាស័យដ្ឋានអចិន្ត្រៃយ៍/Permanent Address</h4>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">ប្រទេស / Country</label>
+                        <select class="form-select" id="permanent-country">
+                            <option selected>Cambodia</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">រាជធានី-ខេត្ត / Province <span class="text-danger">*</span></label>
+                        <select class="form-select" id="permanent-province">
+                            <option selected disabled value="">Select Province...</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">ស្រុក-ខណ្ឌ / District <span class="text-danger">*</span></label>
+                        <select class="form-select" id="permanent-district" disabled>
+                            <option selected disabled value="">Select District...</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">ឃុំ-សង្កាត់ / Commune <span class="text-danger">*</span></label>
+                        <select class="form-select" id="permanent-commune" disabled>
+                            <option selected disabled value="">Select Commune...</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">ភូមិ / Village <span class="text-danger">*</span></label>
+                        <select class="form-select" id="permanent-village" disabled>
+                            <option selected disabled value="">Select Village...</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-step" id="step4">
+                <h4 class="form-section-title">កម្រិតវប្បធម៌ / Current Education</h4>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">កម្រិតវប្បធម៌ / Education <span class="text-danger">*</span></label>
+                        <select class="form-select">
+                            <option>មធ្យមសិក្សាទុយភូមិ (High School)</option>
+                            <option>បរិញ្ញាបត្រ (Bachelor)</option>
+                            <option>ធ្លាក់មធ្យមសិក្សារទុយភូមិ (Fail BacII)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">និទ្ទេស / Grade</label>
+                        <select class="form-select" id="gradeSelect" required onchange="checkScholarship()">
+                            <option>N/A</option>
+                            <option>A</option>
+                            <option>B</option>
+                            <option>C</option>
+                            <option>D</option>
+                            <option>E</option>
+                            <option>F</option>
+                            <option>Auto</option>
+
+                        </select>
+                    </div>
+                    <div class="col-12 mt-2">
+                        <div id="gradeAlert" class="alert alert-info alert-dismissible fade show d-none" role="alert">
+                            <i class="fas fa-star"></i>
+                            Great job! Grade <strong><span id="displayGrade"></span></strong>
+                            qualifies for a scholarship.
+                            Please complete the scholarship section in the next step.
+
+                            <button type="button" class="btn-close" aria-label="Close"
+                                onclick="hideGradeAlert()"></button>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">ឆ្នាំប្រលង / Year</label>
+                        <input type="number" class="form-control" placeholder="2026">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">លេខកូដសញ្ញាប័ត្រ / BacII Cert Code</label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">វិទ្យាល័យឈ្មោះ / High School Name (Khmer)</label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">ទីតាំង (ខេត្ត/ក្រុង) / Location</label>
+                        <input type="text" class="form-control">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">ប្រភេទមុខរបរ / Career Type</label>
+                        <select class="form-select">
+                            <option>(Select Item)</option>
+                            <option>សិស្ស / Student</option>
+                            <option>បុគ្គលិក / Employee</option>
+                        </select>
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label">អង្គភាព-គ្រឹះស្ថានសិក្សា / Organization</label>
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-step" id="step5">
+
+                <h4 class="form-section-title">ព័ត៌មានទំនាក់ទំនង / Contact Information</h4>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label">ទូរសព្ទផ្ទាល់ខ្លួន / Phone Number <span
+                                class="text-danger">*</span></label>
+                        <input type="tel" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">ទូរសព្ទអាណាព្យាបាល / Guardian Number <span
+                                class="text-danger">*</span></label>
+                        <input type="tel" class="form-control" required>
+                    </div>
+
+                    <div class="col-12 mt-3">
+                        <h6 class="text-muted">Emergency Contact / ករណីបន្ទាន់</h6>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">ឈ្មោះ / Name</label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">ត្រូវជា / Relationship</label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">លេខទំនាក់ទំនង / Phone</label>
+                        <input type="tel" class="form-control">
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label">កន្លែងធ្វើការ / Workplace</label>
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+
+                <h4 class="form-section-title">ឯកសារ / Documents</h4>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label">អត្តសញ្ញាណប័ណ្ឌ (មុខ/ក្រោយ) <span
+                                class="text-danger">*</span><br><small class="text-muted">National ID
+                                (Front)</small></label>
+                        <input type="file" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">អត្តសញ្ញាណប័ណ្ឌ (មុខ/ក្រោយ) <span
+                                class="text-danger">*</span><br><small class="text-muted">National ID
+                                (Back)</small></label>
+                        <input type="file" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">សញ្ញាប័ត្រទី១២ <span class="text-danger">*</span><br><small
+                                class="text-muted">High School Certificate</small></label>
+                        <input type="file" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">សៀវភៅគ្រួសារ <span class="text-danger">*</span><br><small
+                                class="text-muted">Family Book</small></label>
+                        <input type="file" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">រូបថត 4x6 <span class="text-danger">*</span><br><small
+                                class="text-muted">Picture 4x6</small></label>
+                        <input type="file" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">សញ្ញាប័ត្រកុំព្យួទ័រ (Optional)<br><small class="text-muted">Computer
+                                Certificate</small></label>
+                        <input type="file" class="form-control">
+                    </div>
+                </div>
+
+                <div class="scholarship-box d-none" id="scholarshipSection">
+                    <h4 class="form-section-title">
+                        ដាក់ពាក្យអាហារូបករណ៍ / Apply Scholarship
+                    </h4>
+
+                    <div class="mb-4">
+                        <div class="d-flex align-items-center mb-3 gap-2">
+                            <div class="icon-box pt-1 h2">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-0 fw-bold text-primary">
+                                    Scholarship Application
+                                </h5>
+                                <small class="text-muted">
+                                    You are eligible because of your High School Grade.
+                                </small>
+                            </div>
+                        </div>
+
+                        <input class="form-check-input" type="checkbox" id="apply-scholarship">
+                        <label class="form-check-label" for="apply-scholarship">
+                            Apply For Scholarship
+                        </label>
+                    </div>
+                </div>
+
+                <div class="p-3 bg-light border rounded">
+                    <h5 class="mb-3">Payment / ការទូទាត់</h5>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="payType" id="scanPay" checked>
+                        <label class="form-check-label" for="scanPay">Scan KHQR (ACLEDA / ABA)</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="payType" id="bankTransfer">
+                        <label class="form-check-label" for="bankTransfer">Pay Later</label>
+                    </div>
+                </div>
+                <div class="form-check mb-4 mt-4">
+                    <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                    <label class="form-check-label" for="agreeTerms">
+                        ខ្ញុំបាទ/នាងខ្ញុំ សូមបញ្ជាក់ និងអះអាងថា រាល់ព័ត៌មានដែលបានផ្ដល់
+                        និងឯកសារដែលបានភ្ជាប់ជា​មួយពាក្យសុំចូលរៀននេះ ពិតជាត្រឹមត្រូវ គ្រប់គ្រាន់ និងស្របច្បាប់។
+                        ករណីសាកលវិទ្យាល័យរកឃើញថា ខ្ញុំបាទ/នាងខ្ញុំបានផ្ដល់ព័ត៌មានមិនពិត ក្លែងក្លាយ
+                        នៅក្នុងពាក្យសុំចូលសិក្សា ឬ នៅក្នុងការចុះឈ្មោះចូលសិក្សា ដល់សាកលវិទ្យាល័យ
+                        រាប់បញ្ចូលទាំងបណ្ដល់សញ្ញាបត្រក្លែងក្លាយដើម្បីទទួលបានសិទ្ធក្នុងការចុះឈ្មោះចូលសិក្សា
+                        ខ្ញុំបាទ/នាងខ្ញុំយល់ព្រមឱ្យសាកលវិទ្យាល័យ លុបឈ្មោះចេញពីបញ្ជីនិស្សិតរបស់សាកលវិទ្យាល័យ
+                        និងមិនទទួលឱ្យចូលសិក្សា នៅសាកលវិទ្យាល័យគ្រប់កម្មវិធីសិក្សាទាំងអស់។<br><br>
+                        I hereby certify that all the information provided and attached documents are true, complete and
+                        correct to the best of my knowledge.
+                        I understand that any false information and misrepresentations are discovered, I am responsible
+                        under the law.
+                        I acknowledge that AUB reserves the right to reverse or vary any decision regarding admission
+                        made on the basis of incomplete or fake certificate or information.
+                    </label>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between mt-5">
+                <button type="button" class="btn btn-nav btn-prev" id="prevBtn" onclick="changeStep(-1)"
+                    disabled>Back</button>
+                <button type="button" class="btn btn-nav btn-next" id="nextBtn" onclick="changeStep(1)">Next</button>
+                <button type="submit" class="btn btn-nav btn-submit d-none" id="submitBtn">Submit</button>
+            </div>
+
+        </form>
+    </div>
+    <script src="{% static 'assets/js/main.js' %}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+    <script src="{% static 'assets/js/address.js' %}"></script>
+</body>
+</html>
