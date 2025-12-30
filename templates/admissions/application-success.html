@@ -1,0 +1,971 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Application | ACLEDA University</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'assets/css/track-application.css' %}">
+    <style>
+        :root {
+            --aub-blue: #0056b3;
+            --aub-gold: #FFD700;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--aub-blue) 0%, #003d82 100%);
+            padding: 15px 0;
+        }
+
+        .navbar-nav .nav-link {
+            color: white !important;
+            font-weight: 500;
+            padding: 8px 15px;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--aub-gold) !important;
+        }
+
+        .btn-apply-nav {
+            background: var(--aub-gold);
+            color: var(--aub-blue);
+            font-weight: 600;
+            padding: 8px 20px;
+            border-radius: 8px;
+        }
+
+        .btn-apply-nav:hover {
+            background: #e6c200;
+            transform: translateY(-2px);
+        }
+
+        .tracking-header {
+            background: linear-gradient(rgba(0, 86, 179, 0.9), rgba(0, 61, 130, 0.9)), 
+                        url('{% static "assets/img/university-bg.jpg" %}');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .tracking-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .tracking-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .tracking-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .tracking-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--aub-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 20px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .input-group-text {
+            background: #f8f9fa;
+            border: 1px solid #ced4da;
+        }
+
+        .btn-track {
+            background: var(--aub-blue);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            width: 100%;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-track:hover {
+            background: #004494;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 86, 179, 0.2);
+        }
+
+        .status-display {
+            display: none;
+            margin-top: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .status-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            border: 1px solid #e9ecef;
+        }
+
+        .status-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .status-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 20px;
+        }
+
+        .status-icon.review {
+            background: #ffc107;
+            color: #856404;
+        }
+
+        .status-icon.approved {
+            background: #28a745;
+            color: white;
+        }
+
+        .status-icon.rejected {
+            background: #dc3545;
+            color: white;
+        }
+
+        .status-icon.pending {
+            background: #6c757d;
+            color: white;
+        }
+
+        .status-icon.paid {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .status-icon.enrolled {
+            background: #6610f2;
+            color: white;
+        }
+
+        .status-title {
+            color: var(--aub-blue);
+            margin-bottom: 5px;
+        }
+
+        .status-details {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .detail-value {
+            color: #333;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin: 25px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--aub-blue);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .timeline-item.active::before {
+            background: var(--aub-blue);
+            border: 2px solid white;
+            box-shadow: 0 0 0 3px var(--aub-blue);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #adb5bd;
+            border: 2px solid white;
+        }
+
+        .timeline-date {
+            font-weight: 600;
+            color: var(--aub-blue);
+            margin-bottom: 5px;
+        }
+
+        .timeline-text {
+            color: #666;
+        }
+
+        .faq-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin: 40px 0;
+        }
+
+        .faq-title {
+            color: var(--aub-blue);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            cursor: pointer;
+            font-weight: 600;
+            color: #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+        }
+
+        .faq-question:hover {
+            color: var(--aub-blue);
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 15px 0;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 60px 0 20px;
+            margin-top: 60px;
+        }
+
+        footer h5 {
+            color: var(--aub-gold);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        footer a {
+            color: #ddd;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: var(--aub-gold);
+            text-decoration: none;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #34495e;
+            padding-top: 20px;
+            margin-top: 40px;
+            text-align: center;
+            color: #bdc3c7;
+        }
+
+        .alert {
+            border-radius: 8px;
+            border: none;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        /* Loading spinner */
+        .spinner-container {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--aub-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Print styles */
+        @media print {
+            .navbar, footer, .btn-track, .faq-section {
+                display: none !important;
+            }
+            
+            .status-card {
+                box-shadow: none !important;
+                border: 1px solid #000 !important;
+            }
+        }
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .tracking-header {
+                padding: 50px 0;
+            }
+            
+            .tracking-header h1 {
+                font-size: 2rem;
+            }
+            
+            .tracking-card {
+                padding: 25px;
+            }
+            
+            .status-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .status-icon {
+                margin: 0 0 15px 0;
+            }
+            
+            .detail-item {
+                flex-direction: column;
+            }
+            
+            .detail-label {
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'aub_website' %}">
+                <img src="{% static 'assets/img/aub-white.png' %}" alt="AUB Logo" width="140">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'aub_website' %}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'programs_list' %}">Programs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#scholarship">Scholarship</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'track_application' %}">Track Application</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-apply-nav" href="{% url 'application_form' %}">Apply Now</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Tracking Header -->
+    <section class="tracking-header">
+        <div class="container">
+            <h1>Track Your Application</h1>
+            <p>Monitor the status of your admission application in real-time. Enter your Application ID and phone number to view current status, required documents, and next steps.</p>
+        </div>
+    </section>
+
+    <!-- Main Tracking Section -->
+    <section class="py-5">
+        <div class="container tracking-container">
+            <div class="tracking-card">
+                <div class="tracking-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+
+                <h2 class="text-center mb-4" style="color: var(--aub-blue);">Check Application Status</h2>
+                <p class="text-center text-muted mb-4">Enter the Application ID and Phone Number you used during application</p>
+
+                <form id="trackingForm" method="POST" action="{% url 'track_application' %}">
+                    {% csrf_token %}
+                    
+                    <div class="form-group">
+                        <label class="form-label">Application ID</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="fas fa-id-card text-muted"></i>
+                            </span>
+                            <input type="text" id="application_id" name="application_id" class="form-control form-control-lg border-start-0"
+                                placeholder="e.g., AUB-2512-0001" required>
+                        </div>
+                        <small class="text-muted mt-2 d-block">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Your Application ID was generated after submission (e.g., AUB-2512-0001)
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="fas fa-phone text-muted"></i>
+                            </span>
+                            <input type="tel" id="phone_number" name="phone_number" class="form-control form-control-lg border-start-0"
+                                placeholder="e.g., 012345678" pattern="[0-9]{9,10}" required>
+                        </div>
+                        <small class="text-muted mt-2 d-block">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Enter the phone number you provided in your application
+                        </small>
+                    </div>
+
+                    <button type="submit" class="btn btn-track mt-3">
+                        <i class="fas fa-search me-2"></i>Track Application
+                    </button>
+                </form>
+
+                <!-- Loading Spinner -->
+                <div id="loadingSpinner" class="spinner-container">
+                    <div class="spinner"></div>
+                    <p>Searching for application...</p>
+                </div>
+
+                <!-- Status Display Area -->
+                <div id="statusDisplay" class="status-display">
+                    {% if found %}
+                        <!-- Display application details -->
+                        <div class="status-card">
+                            <div class="status-header">
+                                <div class="status-icon {{ application.status }}">
+                                    {% if application.status == 'approved' %}
+                                        <i class="fas fa-check-circle"></i>
+                                    {% elif application.status == 'pending' %}
+                                        <i class="fas fa-clock"></i>
+                                    {% elif application.status == 'rejected' %}
+                                        <i class="fas fa-times"></i>
+                                    {% elif application.status == 'paid' %}
+                                        <i class="fas fa-dollar-sign"></i>
+                                    {% elif application.status == 'enrolled' %}
+                                        <i class="fas fa-graduation-cap"></i>
+                                    {% else %}
+                                        <i class="fas fa-info-circle"></i>
+                                    {% endif %}
+                                </div>
+                                <div>
+                                    <h3 class="status-title">{{ application.get_status_display }}</h3>
+                                    <p class="text-muted">Application Status</p>
+                                </div>
+                            </div>
+                            
+                            <div class="alert alert-{{ application.status }}">
+                                <i class="fas fa-info-circle me-2"></i>
+                                {% if application.status == 'approved' %}
+                                    Congratulations! Your application has been approved.
+                                {% elif application.status == 'pending' %}
+                                    Your application is under review. We will notify you once a decision is made.
+                                {% elif application.status == 'rejected' %}
+                                    Unfortunately, your application was not approved at this time.
+                                {% elif application.status == 'paid' %}
+                                    Payment received. Your application is being processed.
+                                {% elif application.status == 'enrolled' %}
+                                    Welcome to ACLEDA University! You are now enrolled.
+                                {% else %}
+                                    {{ application.notes|default:"Application status update" }}
+                                {% endif %}
+                            </div>
+                            
+                            <div class="status-details">
+                                <h5 style="color: var(--aub-blue);">Application Details</h5>
+                                <div class="detail-item">
+                                    <span class="detail-label">Application ID:</span>
+                                    <span class="detail-value"><strong>{{ application.application_id }}</strong></span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Applicant Name:</span>
+                                    <span class="detail-value">{{ application.full_name_en }}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Program Applied:</span>
+                                    <span class="detail-value">{{ application.program.name }}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Degree:</span>
+                                    <span class="detail-value">{{ application.degree }}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Shift:</span>
+                                    <span class="detail-value">{{ application.get_shift_display }}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Date Applied:</span>
+                                    <span class="detail-value">{{ application.created_at|date:"F d, Y" }}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Contact Email:</span>
+                                    <span class="detail-value">{{ application.email|default:"Not provided" }}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Phone Number:</span>
+                                    <span class="detail-value">{{ application.phone_number }}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Payment Status:</span>
+                                    <span class="detail-value">
+                                        {% if application.payment_status %}
+                                            <span class="badge bg-success">Paid</span>
+                                        {% else %}
+                                            <span class="badge bg-warning">Pending</span>
+                                        {% endif %}
+                                    </span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Scholarship:</span>
+                                    <span class="detail-value">
+                                        {% if application.apply_scholarship %}
+                                            <span class="badge bg-info">Applied</span>
+                                            {% if application.scholarship_approved %}
+                                                <span class="badge bg-success ms-1">Approved</span>
+                                            {% else %}
+                                                <span class="badge bg-warning ms-1">Pending</span>
+                                            {% endif %}
+                                        {% else %}
+                                            <span class="badge bg-secondary">Not Applied</span>
+                                        {% endif %}
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline">
+                                <h5 style="color: var(--aub-blue);">Application Timeline</h5>
+                                <div class="timeline-item active">
+                                    <div class="timeline-date">{{ application.created_at|date:"F d, Y" }}</div>
+                                    <div class="timeline-text">Application submitted</div>
+                                </div>
+                                {% if application.submitted_at %}
+                                <div class="timeline-item active">
+                                    <div class="timeline-date">{{ application.submitted_at|date:"F d, Y" }}</div>
+                                    <div class="timeline-text">Application officially submitted</div>
+                                </div>
+                                {% endif %}
+                                {% if application.payment_status %}
+                                <div class="timeline-item active">
+                                    <div class="timeline-date">{{ application.updated_at|date:"F d, Y" }}</div>
+                                    <div class="timeline-text">Payment confirmed</div>
+                                </div>
+                                {% endif %}
+                                {% if application.status == 'approved' %}
+                                <div class="timeline-item active">
+                                    <div class="timeline-date">{{ application.updated_at|date:"F d, Y" }}</div>
+                                    <div class="timeline-text">Application approved</div>
+                                </div>
+                                {% endif %}
+                                {% if application.status == 'enrolled' %}
+                                <div class="timeline-item active">
+                                    <div class="timeline-date">{{ application.updated_at|date:"F d, Y" }}</div>
+                                    <div class="timeline-text">Enrolled as student</div>
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            {% if application.notes %}
+                            <div class="alert alert-info mt-4">
+                                <h6><i class="fas fa-sticky-note me-2"></i>Additional Notes:</h6>
+                                <p class="mb-0 mt-2">{{ application.notes }}</p>
+                            </div>
+                            {% endif %}
+                            
+                            {% if application.status == 'pending' and not application.payment_status %}
+                            <div class="alert alert-warning mt-4">
+                                <h6><i class="fas fa-exclamation-circle me-2"></i>Action Required:</h6>
+                                <ul class="mb-0 mt-2">
+                                    <li>Complete your payment of ${{ application.payment_amount }}</li>
+                                    <li>Payment can be made at university cashier or via bank transfer</li>
+                                    <li>Submit payment within 7 days to avoid application cancellation</li>
+                                </ul>
+                            </div>
+                            {% endif %}
+                            
+                            {% if application.status == 'approved' %}
+                            <div class="alert alert-success mt-4">
+                                <h6><i class="fas fa-check-circle me-2"></i>Next Steps:</h6>
+                                <ul class="mb-0 mt-2">
+                                    <li>Complete enrollment form at admissions office</li>
+                                    <li>Submit remaining documents if any</li>
+                                    <li>Attend orientation session (date to be announced)</li>
+                                    <li>Register for classes during registration period</li>
+                                </ul>
+                            </div>
+                            {% endif %}
+                            
+                            <div class="text-center mt-4">
+                                <button onclick="window.print()" class="btn btn-outline-primary me-2">
+                                    <i class="fas fa-print me-2"></i>Print Status
+                                </button>
+                                <a href="{% url 'application_form' %}" class="btn btn-primary">
+                                    <i class="fas fa-plus me-2"></i>Apply Again
+                                </a>
+                            </div>
+                        </div>
+                    {% elif error %}
+                        <!-- Display error message -->
+                        <div class="status-card">
+                            <div class="status-header">
+                                <div class="status-icon rejected">
+                                    <i class="fas fa-times"></i>
+                                </div>
+                                <div>
+                                    <h3 class="status-title">Application Not Found</h3>
+                                    <p class="text-muted">Please check your details</p>
+                                </div>
+                            </div>
+                            
+                            <div class="alert alert-danger">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                {{ error }}
+                            </div>
+                            
+                            <div class="status-details">
+                                <p><strong>Possible reasons:</strong></p>
+                                <ul>
+                                    <li>Application ID or phone number is incorrect</li>
+                                    <li>Application was submitted recently (allow 24 hours for processing)</li>
+                                    <li>Application may have been deleted or expired</li>
+                                </ul>
+                                <p class="mt-3">
+                                    <strong>Need help?</strong> Contact our admissions office at 
+                                    <a href="tel:023999999">023 999 999</a> or 
+                                    <a href="mailto:admission@aub.edu.kh">admission@aub.edu.kh</a>
+                                </p>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="faq-section">
+                <h3 class="faq-title">Frequently Asked Questions</h3>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        Where can I find my Application ID?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Your Application ID was displayed after you submitted your application. It follows the format: <strong>AUB-YYMM-NNNN</strong> (e.g., AUB-2512-0001 for December 2025). Check the confirmation message you received during submission.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        What does "Pending Review" status mean?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Your application is currently being evaluated by our admissions committee.
+                        This process typically takes 7-14 business days. You will be notified via email or SMS once a decision is made.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        What should I do if I lost my Application ID?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Contact our admissions office at <strong>023 999 999</strong> or email
+                        <strong>admission@aub.edu.kh</strong>
+                        with your full name, date of birth, phone number, and program applied for. We will retrieve your Application ID for you.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        How long does the application process take?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        The complete admission process typically takes 2-4 weeks from application submission to final decision.
+                        Timeline may vary depending on program requirements and volume of applications.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        What payment methods are accepted?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        We accept: KHQR scanning (ACLEDA/ABA), cash payment at university cashier, or bank transfer. Application fee is $25.00.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        When will I receive scholarship results?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Scholarship applications are reviewed separately and results are typically announced 2-3 weeks after the application deadline. You will be notified via email.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="text-center mt-5">
+                <h4 style="color: var(--aub-blue);">Need Help?</h4>
+                <p class="text-muted">Our admissions team is here to assist you</p>
+                <div class="row mt-4">
+                    <div class="col-md-4 mb-3">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-phone fa-2x mb-3" style="color: var(--aub-blue);"></i>
+                                <h5>Call Us</h5>
+                                <p class="text-muted">023 999 999</p>
+                                <small>Monday - Friday, 8AM - 5PM</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-envelope fa-2x mb-3" style="color: var(--aub-blue);"></i>
+                                <h5>Email Us</h5>
+                                <p class="text-muted">admission@aub.edu.kh</p>
+                                <small>Response within 24 hours</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-map-marker-alt fa-2x mb-3" style="color: var(--aub-blue);"></i>
+                                <h5>Visit Us</h5>
+                                <p class="text-muted">Phnom Penh</p>
+                                <small>#1397, Phnom Penh-Hanoi Friendship Blvd.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="about">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5>About ACLEDA University</h5>
+                    <p>ACLEDA University of Business is dedicated to providing high-quality education in business,
+                        finance, and technology to empower the next generation of Cambodian leaders.</p>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> #1397, Phnom Penh-Hanoi Friendship Blvd., Phum
+                        Anlong Kngan, Sangkat Khmuonh, Khan Saensokh, Phnom Penh.</p>
+                </div>
+                <div class="col-lg-2 mb-4">
+                    <h5>Quick Links</h5>
+                    <a href="{% url 'aub_website' %}">Home</a>
+                    <a href="{% url 'programs_list' %}">Programs</a>
+                    <a href="#scholarship">Scholarships</a>
+                    <a href="{% url 'track_application' %}">Track Application</a>
+                    <a href="#about">Contact Us</a>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5>Academic Faculties</h5>
+                    <a href="#">Finance & Accounting</a>
+                    <a href="#">Business & Management</a>
+                    <a href="#">Technology & Engineering</a>
+                    <a href="#">Languages & Humanities</a>
+                    <a href="#">Law & Economics</a>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5>Contact Admission</h5>
+                    <a href="tel:+85523999999"><i class="fas fa-phone me-2"></i> 023 999 999</a>
+                    <a href="mailto:admission@aub.edu.kh"><i class="fas fa-envelope me-2"></i> admission@aub.edu.kh</a>
+                    <a href="https://www.aub.edu.kh"><i class="fas fa-globe me-2"></i> www.aub.edu.kh</a>
+                    <div class="mt-3 d-flex justify-content-center">
+                        <a href="#" class="me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="https://t.me//darapheav" class="me-3"><i class="fab fa-telegram fa-lg"></i></a>
+                        <a href="#"><i class="fab fa-linkedin fa-lg"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-youtube fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ACLEDA University of Business. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Show status display if we have search results
+        document.addEventListener('DOMContentLoaded', function() {
+            const statusDisplay = document.getElementById('statusDisplay');
+            // {% if found or error %}
+            //     statusDisplay.style.display = 'block';
+            // {% endif %}
+        });
+
+        // Form submission with loading indicator
+        document.getElementById('trackingForm').addEventListener('submit', function(e) {
+            const applicationId = document.getElementById('application_id').value.trim();
+            const phoneNumber = document.getElementById('phone_number').value.trim();
+            
+            if (!applicationId || !phoneNumber) {
+                e.preventDefault();
+                alert('Please enter both Application ID and Phone Number');
+                return;
+            }
+            
+            // Show loading spinner
+            document.getElementById('loadingSpinner').style.display = 'block';
+            document.getElementById('statusDisplay').style.display = 'none';
+        });
+
+        // FAQ toggle function
+        function toggleFAQ(element) {
+            const item = element.parentElement;
+            item.classList.toggle('active');
+
+            const icon = element.querySelector('i');
+            if (item.classList.contains('active')) {
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            } else {
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            }
+        }
+
+        // Auto-focus on application ID field
+        document.addEventListener('DOMContentLoaded', function() {
+            const applicationIdField = document.getElementById('application_id');
+            if (applicationIdField && !applicationIdField.value) {
+                applicationIdField.focus();
+            }
+        });
+
+        // Enter key support for tracking
+        document.getElementById('application_id').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('trackingForm').dispatchEvent(new Event('submit'));
+            }
+        });
+
+        // Format phone number input
+        document.getElementById('phone_number').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 3 && value.length <= 6) {
+                value = value.replace(/(\d{3})(\d{0,3})/, '$1 $2');
+            } else if (value.length > 6) {
+                value = value.replace(/(\d{3})(\d{3})(\d{0,4})/, '$1 $2 $3');
+            }
+            e.target.value = value;
+        });
+
+        // Format application ID to uppercase
+        document.getElementById('application_id').addEventListener('input', function(e) {
+            e.target.value = e.target.value.toUpperCase();
+        });
+    </script>
+</body>
+</html>

@@ -43,11 +43,8 @@ INSTALLED_APPS = [
     'crispy_bootstrap5',
     'import_export',
     # Custom apps
-    'website',          # Public website
-    'admissions',       # Application forms & payments
-    'dashboard',        # Admin dashboard
-    # 'student_portal',   # Student portal
-    # 'shared',           # Shared components
+    'website',          
+    'admissions',       
 ]
 
 MIDDLEWARE = [
@@ -96,12 +93,10 @@ DATABASES = {
 STATIC_URL = '/static/'
 
 STATICFILES_DIRS = [
-    BASE_DIR / 'static',
-    BASE_DIR / 'website/static',
-    BASE_DIR / 'admissions/static',
+    BASE_DIR / "static",
 ]
 
-
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
@@ -153,4 +148,11 @@ USE_TZ = True
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# File upload settings
+FILE_UPLOAD_MAX_MEMORY_SIZE = 5242880  # 5MB
+DATA_UPLOAD_MAX_MEMORY_SIZE = 5242880  # 5MB
 

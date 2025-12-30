@@ -28,15 +28,21 @@ function waitForJsYaml(maxAttempts = 10, interval = 100) {
 // 1. Helper to fetch and parse YAML
 async function fetchYaml(fileName) {
     try {
-        // Wait for jsyaml to be available
-        const jsyaml = await waitForJsYaml();
+        // Wait for jsyaml
+        if (typeof jsyaml === 'undefined') {
+            console.error('jsyaml not loaded');
+            return null;
+        }
         
         const response = await fetch(`/static/assets/data/${fileName}`);
-        if (!response.ok) throw new Error(`File not found: ${fileName}`);
+        if (!response.ok) {
+            console.warn(`File not found: ${fileName}`);
+            return null;
+        }
         const text = await response.text();
         return jsyaml.load(text);
     } catch (e) {
-        console.error("Error loading YAML:", e);
+        console.error(`Error loading ${fileName}:`, e);
         return null;
     }
 }

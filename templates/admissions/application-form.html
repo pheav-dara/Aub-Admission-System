@@ -1,29 +1,34 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admission Form | ACLEDA University</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="{% static 'assets/css/application_form.css' %}">
     <link rel="icon" href="{% static 'assets/img/aub-logo.png' %}">
-    <link rel="stylesheet" href="{% static 'assets/css/application_form.css' %}">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
 </head>
-
 <body>
-
     <div class="form-container">
-
         <div class="header-logo">
             <img src="{% static 'assets/img/aub-blue.png' %}" alt="ACLEDA University Logo" width="150">
         </div>
+
+        <!-- Messages -->
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+                {{ message|safe }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
 
         <div class="stepper-wrapper">
             <div class="stepper-line-bg"></div>
@@ -51,125 +56,131 @@
             </div>
         </div>
 
-        <form id="enrollmentForm">
+        <form id="enrollmentForm" method="POST" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+            
+            <!-- Hidden fields for required values -->
+            <input type="hidden" name="payment_amount" value="25.00">
+            <input type="hidden" name="current_country" value="Cambodia">
+            <input type="hidden" name="permanent_country" value="Cambodia">
+            <input type="hidden" name="nationality" value="Cambodian">
+            
+            <!-- Hidden field for program selection -->
+            {% if selected_program %}
+            <input type="hidden" name="program" id="selectedProgramId" value="{{ selected_program.id }}">
+            {% else %}
+            <input type="hidden" name="program" id="selectedProgramId" value="">
+            {% endif %}
 
             <div class="form-step active" id="step1">
                 <h4 class="form-section-title">ព័ត៌មានចុះឈ្មោះ / Register Information</h4>
                 <div class="row g-3">
                     <div class="col-md-6">
                         <label class="form-label">កម្រិតសញ្ញាបត្រ / Degree <span class="text-danger">*</span></label>
-                        <select class="form-select" required id="degreeSelect">
-                            <option selected disabled value="">Select Degree...</option>
+                        <select class="form-select" required id="degreeSelect" name="degree">
+                            <option value="" selected disabled>Select Degree...</option>
                             <option value="Bachelor">Bachelor Degree</option>
                             <option value="Associate">Associate Degree</option>
                         </select>
+                        <div class="invalid-feedback">Please select a degree.</div>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label">ជំនាញ / Major <span class="text-danger">*</span></label>
-                        <select class="form-select" required id="majorSelect" name="major">
-                            <option selected disabled value="">(Select Major)</option>
-                            <option value="Finance and Banking">Finance and Banking</option>
-                            <option value="Risk Management and Insurance">Risk Management and Insurance</option>
-                            <option value="International Business">International Business</option>
-                            <option value="Supply Chain Management and Logistics">Supply Chain Management and Logistics
+                        <select class="form-select" required id="majorSelect" name="program_name">
+                            <option value="" selected disabled>(Select Major)</option>
+                            {% for program in programs %}
+                            <option value="{{ program.name }}" data-program-id="{{ program.id }}"
+                                    {% if selected_program and selected_program.id == program.id %}selected{% endif %}>
+                                {{ program.name }} ({{ program.get_degree_type_display }})
                             </option>
-                            <option value="Financial Technology">Financial Technology</option>
-                            <option value="Business Information Technology">Business Information Technology</option>
-                            <option value="Accounting">Accounting</option>
-                            <option value="English for Business Communication">English for Business Communication
-                            </option>
-                            <option value="Teaching English as a Foreign Language">Teaching English as a Foreign
-                                Language</option>
-                            <option value="English for Translation and Interpreting">English for Translation and
-                                Interpreting</option>
-                            <option value="Computer Science and Engineering">Computer Science and Engineering</option>
-                            <option value="Marketing">Marketing</option>
-                            <option value="Law">Law</option>
-                            <option value="Business Economics">Business Economics</option>
-                            <option value="Business and Enterprise Management">Business and Enterprise Management
-                            </option>
-                            <option value="Data Science">Data Science</option>
+                            {% endfor %}
                         </select>
+                        <div class="invalid-feedback">Please select a major.</div>
                     </div>
                     <div class="col-md-12">
                         <label class="form-label">វេនសិក្សា / Shift <span class="text-danger">*</span></label>
-                        <select class="form-select" required>
-                            <option selected disabled value="">Select Shift...</option>
-                            <option>Morning-M1 (8:00 AM - 11:00 AM)</option>
-                            <option>Morning Afternoon (11:00 AM - 2:00 PM)</option>
-                            <option>Afternoon (2:15 PM - 5:15 PM)</option>
-                            <option>Evening (5:30 PM - 8:30 PM)</option>
+                        <select class="form-select" required name="shift">
+                            <option value="" selected disabled>Select Shift...</option>
+                            <option value="Morning-M1">Morning-M1 (8:00 AM - 11:00 AM)</option>
+                            <option value="Morning-Afternoon">Morning Afternoon (11:00 AM - 2:00 PM)</option>
+                            <option value="Afternoon">Afternoon (2:15 PM - 5:15 PM)</option>
+                            <option value="Evening">Evening (5:30 PM - 8:30 PM)</option>
                         </select>
+                        <div class="invalid-feedback">Please select a shift.</div>
                     </div>
 
                     <div class="col-12 mt-4">
-                        <h6 class="text-muted mb-3 fw-bold h6" style="font-family: 'Battambang';">ព័ត៌មានប្រលងចូល /
-                            Entrance Information</h6>
+                        <h6 class="text-muted mb-3 fw-bold h6" style="font-family: 'Battambang';">ព័ត៌មានប្រលងចូល / Entrance Information</h6>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label" id="subject1Label">Subject 1</label>
-                        <select class="form-select" id="subject1Select">
+                        <select class="form-select" id="subject1Select" name="subject1_grade">
                             <option value="">Please select a major first</option>
                         </select>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label" id="subject2Label">Subject 2</label>
-                        <select class="form-select" id="subject2Select">
+                        <select class="form-select" id="subject2Select" name="subject2_grade">
                             <option value="">Please select a major first</option>
                         </select>
                     </div>
                 </div>
             </div>
 
-            <!-- Rest of the form steps remain the same -->
             <div class="form-step" id="step2">
                 <h4 class="form-section-title">ព័ត៌មាននិស្សិត / Student Information</h4>
                 <div class="row g-3">
                     <div class="col-md-6">
-                        <label class="form-label" ​ id="firstName-khmer">នាមត្រកូល<span
-                                class="text-danger">*</span></label>
-                        <input type="text" class="form-control" placeholder="e.g. ភាវ">
+                        <label class="form-label">នាមត្រកូល (ខ្មែរ) <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" placeholder="e.g. ភាវ" name="first_name_kh" required>
+                        <div class="invalid-feedback">Please enter your first name in Khmer.</div>
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label" id="lastName-khmer">នាម<span class="text-danger">*</span></label>
-                        <input type="text" class="form-control" placeholder="e.g. តារា">
+                        <label class="form-label">នាម (ខ្មែរ) <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" placeholder="e.g. តារា" name="last_name_kh" required>
+                        <div class="invalid-feedback">Please enter your last name in Khmer.</div>
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label">First Name<span class="text-danger">*</span></label>
-                        <input type="text" class="form-control" placeholder="e.g. PHEAV">
+                        <label class="form-label">First Name (English) <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" placeholder="e.g. PHEAV" name="first_name_en" required>
+                        <div class="invalid-feedback">Please enter your first name in English.</div>
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label">Last Name<span class="text-danger">*</span></label>
-                        <input type="text" class="form-control" placeholder="e.g. DARA">
+                        <label class="form-label">Last Name (English) <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" placeholder="e.g. DARA" name="last_name_en" required>
+                        <div class="invalid-feedback">Please enter your last name in English.</div>
                     </div>
                     <div class="col-md-4">
                         <label class="form-label">ភេទ / Sex <span class="text-danger">*</span></label>
-                        <select class="form-select">
+                        <select class="form-select" name="sex" required>
+                            <option value="" selected disabled>Select...</option>
                             <option value="M">ប្រុស / Male</option>
                             <option value="F">ស្រី / Female</option>
                         </select>
+                        <div class="invalid-feedback">Please select your gender.</div>
                     </div>
                     <div class="col-md-4">
-                        <label class="form-label">ថ្ងៃខែឆ្នាំកំណើត / Date of Birth <span
-                                class="text-danger">*</span></label>
-                        <input type="date" class="form-control">
+                        <label class="form-label">ថ្ងៃខែឆ្នាំកំណើត / Date of Birth <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control" name="date_of_birth" required max="{% now 'Y-m-d' %}">
+                        <div class="invalid-feedback">Please select your date of birth.</div>
                     </div>
                     <div class="col-md-4">
                         <label class="form-label">សញ្ជាតិ / Nationality</label>
-                        <input type="text" class="form-control" value="Cambodian">
+                        <input type="text" class="form-control" value="Cambodian" readonly>
+                        <small class="text-muted">Auto-filled as Cambodian</small>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label">តេឡេក្រាម / Telegram</label>
-                        <input type="text" class="form-control" placeholder="@username or 0966188434">
+                        <input type="text" class="form-control" placeholder="@username or 0966188434" name="telegram">
                     </div>
                     <div class="col-md-6"></div>
                     <div class="col-md-6">
                         <label class="form-label">ឪពុកឈ្មោះ / Father Name</label>
-                        <input type="text" class="form-control">
+                        <input type="text" class="form-control" placeholder="e.g. នាមត្រកូល នាម" name="father_name">
                     </div>
                     <div class="col-md-6">
                         <label class="form-label">ម្ដាយឈ្មោះ / Mother Name</label>
-                        <input type="text" class="form-control">
+                        <input type="text" class="form-control" placeholder="e.g. នាមត្រកូល នាម" name="mother_name">
                     </div>
                 </div>
             </div>
@@ -179,75 +190,90 @@
                 <div class="row g-3">
                     <div class="col-md-6">
                         <label class="form-label">ប្រទេស / Country</label>
-                        <select class="form-select" id="country">
-                            <option selected>Cambodia</option>
-                        </select>
+                        <input type="text" class="form-control" value="Cambodia" readonly>
+                        <small class="text-muted">Auto-filled as Cambodia</small>
                     </div>
 
                     <div class="col-md-6">
                         <label class="form-label">រាជធានី-ខេត្ត / Province <span class="text-danger">*</span></label>
-                        <select class="form-select" id="province">
-                            <option selected disabled value="">Select Province...</option>
+                        <select class="form-select" id="province" name="current_province" required>
+                            <option value="" selected disabled>Select Province...</option>
+                            <!-- Options will be populated by address.js -->
                         </select>
+                        <div class="invalid-feedback">Please select a province.</div>
                     </div>
 
                     <div class="col-md-4">
                         <label class="form-label">ស្រុក-ខណ្ឌ / District <span class="text-danger">*</span></label>
-                        <select class="form-select" id="district" disabled>
-                            <option selected disabled value="">Select District...</option>
+                        <select class="form-select" id="district" name="current_district" disabled required>
+                            <option value="" selected disabled>Select District...</option>
                         </select>
+                        <div class="invalid-feedback">Please select a district.</div>
                     </div>
 
                     <div class="col-md-4">
                         <label class="form-label">ឃុំ-សង្កាត់ / Commune <span class="text-danger">*</span></label>
-                        <select class="form-select" id="commune" disabled>
-                            <option selected disabled value="">Select Commune...</option>
+                        <select class="form-select" id="commune" name="current_commune" disabled required>
+                            <option value="" selected disabled>Select Commune...</option>
                         </select>
+                        <div class="invalid-feedback">Please select a commune.</div>
                     </div>
 
                     <div class="col-md-4">
                         <label class="form-label">ភូមិ / Village <span class="text-danger">*</span></label>
-                        <select class="form-select" id="village" disabled>
-                            <option selected disabled value="">Select Village...</option>
+                        <select class="form-select" id="village" name="current_village" disabled required>
+                            <option value="" selected disabled>Select Village...</option>
                         </select>
+                        <div class="invalid-feedback">Please select a village.</div>
                     </div>
                 </div>
 
-                <h4 class="form-section-title mt-4">អាស័យដ្ឋានអចិន្ត្រៃយ៍/Permanent Address</h4>
-                <div class="row g-3">
+                <h4 class="form-section-title mt-4">អាស័យដ្ឋានអចិន្ត្រៃយ៍ / Permanent Address</h4>
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="sameAsCurrent">
+                    <label class="form-check-label" for="sameAsCurrent">
+                        Same as Current Address / ដូចអាសយដ្ឋានបច្ចុប្បន្ន
+                    </label>
+                </div>
+                
+                <div class="row g-3" id="permanentAddressFields">
                     <div class="col-md-6">
                         <label class="form-label">ប្រទេស / Country</label>
-                        <select class="form-select" id="permanent-country">
-                            <option selected>Cambodia</option>
-                        </select>
+                        <input type="text" class="form-control" value="Cambodia" readonly>
+                        <small class="text-muted">Auto-filled as Cambodia</small>
                     </div>
 
                     <div class="col-md-6">
                         <label class="form-label">រាជធានី-ខេត្ត / Province <span class="text-danger">*</span></label>
-                        <select class="form-select" id="permanent-province">
-                            <option selected disabled value="">Select Province...</option>
+                        <select class="form-select" id="permanent-province" name="permanent_province" required>
+                            <option value="" selected disabled>Select Province...</option>
+                            <!-- Options will be populated by address.js -->
                         </select>
+                        <div class="invalid-feedback">Please select a province.</div>
                     </div>
 
                     <div class="col-md-4">
                         <label class="form-label">ស្រុក-ខណ្ឌ / District <span class="text-danger">*</span></label>
-                        <select class="form-select" id="permanent-district" disabled>
-                            <option selected disabled value="">Select District...</option>
+                        <select class="form-select" id="permanent-district" name="permanent_district" disabled required>
+                            <option value="" selected disabled>Select District...</option>
                         </select>
+                        <div class="invalid-feedback">Please select a district.</div>
                     </div>
 
                     <div class="col-md-4">
                         <label class="form-label">ឃុំ-សង្កាត់ / Commune <span class="text-danger">*</span></label>
-                        <select class="form-select" id="permanent-commune" disabled>
-                            <option selected disabled value="">Select Commune...</option>
+                        <select class="form-select" id="permanent-commune" name="permanent_commune" disabled required>
+                            <option value="" selected disabled>Select Commune...</option>
                         </select>
+                        <div class="invalid-feedback">Please select a commune.</div>
                     </div>
 
                     <div class="col-md-4">
                         <label class="form-label">ភូមិ / Village <span class="text-danger">*</span></label>
-                        <select class="form-select" id="permanent-village" disabled>
-                            <option selected disabled value="">Select Village...</option>
+                        <select class="form-select" id="permanent-village" name="permanent_village" disabled required>
+                            <option value="" selected disabled>Select Village...</option>
                         </select>
+                        <div class="invalid-feedback">Please select a village.</div>
                     </div>
                 </div>
             </div>
@@ -257,183 +283,200 @@
                 <div class="row g-3">
                     <div class="col-md-6">
                         <label class="form-label">កម្រិតវប្បធម៌ / Education <span class="text-danger">*</span></label>
-                        <select class="form-select">
-                            <option>មធ្យមសិក្សាទុយភូមិ (High School)</option>
-                            <option>បរិញ្ញាបត្រ (Bachelor)</option>
-                            <option>ធ្លាក់មធ្យមសិក្សារទុយភូមិ (Fail BacII)</option>
+                        <select class="form-select" name="education_level" required>
+                            <option value="" selected disabled>Select Education Level...</option>
+                            <option value="High School">មធ្យមសិក្សាទុយភូមិ (High School)</option>
+                            <option value="Bachelor">បរិញ្ញាបត្រ (Bachelor)</option>
+                            <option value="Fail BacII">ធ្លាក់មធ្យមសិក្សារទុយភូមិ (Fail BacII)</option>
                         </select>
+                        <div class="invalid-feedback">Please select your education level.</div>
                     </div>
                     <div class="col-md-3">
                         <label class="form-label">និទ្ទេស / Grade</label>
-                        <select class="form-select" id="gradeSelect" required onchange="checkScholarship()">
-                            <option>N/A</option>
-                            <option>A</option>
-                            <option>B</option>
-                            <option>C</option>
-                            <option>D</option>
-                            <option>E</option>
-                            <option>F</option>
-                            <option>Auto</option>
-
+                        <select class="form-select" id="gradeSelect" name="grade" required onchange="checkScholarship()">
+                            <option value="" selected disabled>Select Grade...</option>
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                            <option value="D">D</option>
+                            <option value="E">E</option>
+                            <option value="F">F</option>
+                            <option value="Auto">Auto</option>
                         </select>
-                    </div>
-                    <div class="col-12 mt-2">
-                        <div id="gradeAlert" class="alert alert-info alert-dismissible fade show d-none" role="alert">
-                            <i class="fas fa-star"></i>
-                            Great job! Grade <strong><span id="displayGrade"></span></strong>
-                            qualifies for a scholarship.
-                            Please complete the scholarship section in the next step.
-
-                            <button type="button" class="btn-close" aria-label="Close"
-                                onclick="hideGradeAlert()"></button>
-                        </div>
+                        <div class="invalid-feedback">Please select your grade.</div>
                     </div>
                     <div class="col-md-3">
                         <label class="form-label">ឆ្នាំប្រលង / Year</label>
-                        <input type="number" class="form-control" placeholder="2026">
+                        <input type="number" class="form-control" placeholder="e.g., 2024" name="exam_year" min="2000" max="{% now 'Y' %}">
+                    </div>
+
+                    <div class="col-12 mt-2">
+                        <div id="gradeAlert" class="alert alert-info alert-dismissible fade show d-none" role="alert">
+                            <i class="fas fa-star me-2"></i>
+                            Great job! Grade <strong><span id="displayGrade"></span></strong>
+                            qualifies for a scholarship. Please complete the scholarship section in the next step.
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
                     </div>
 
                     <div class="col-md-6">
                         <label class="form-label">លេខកូដសញ្ញាប័ត្រ / BacII Cert Code</label>
-                        <input type="text" class="form-control">
+                        <input type="text" class="form-control" name="bac_cert_code" placeholder="e.g., ABC123456">
                     </div>
                     <div class="col-md-6">
                         <label class="form-label">វិទ្យាល័យឈ្មោះ / High School Name (Khmer)</label>
-                        <input type="text" class="form-control">
+                        <input type="text" class="form-control" name="high_school_name" placeholder="e.g., វិទ្យាល័យ...">
                     </div>
                     <div class="col-md-6">
                         <label class="form-label">ទីតាំង (ខេត្ត/ក្រុង) / Location</label>
-                        <input type="text" class="form-control">
+                        <input type="text" class="form-control" name="high_school_location" placeholder="e.g., Phnom Penh">
                     </div>
 
                     <div class="col-md-6">
                         <label class="form-label">ប្រភេទមុខរបរ / Career Type</label>
-                        <select class="form-select">
-                            <option>(Select Item)</option>
-                            <option>សិស្ស / Student</option>
-                            <option>បុគ្គលិក / Employee</option>
+                        <select class="form-select" name="career_type">
+                            <option value="" selected>(Select Item)</option>
+                            <option value="Student">សិស្ស / Student</option>
+                            <option value="Employee">បុគ្គលិក / Employee</option>
                         </select>
                     </div>
                     <div class="col-md-12">
                         <label class="form-label">អង្គភាព-គ្រឹះស្ថានសិក្សា / Organization</label>
-                        <input type="text" class="form-control">
+                        <input type="text" class="form-control" name="organization" placeholder="e.g., Company name or School name">
                     </div>
                 </div>
             </div>
 
             <div class="form-step" id="step5">
-
                 <h4 class="form-section-title">ព័ត៌មានទំនាក់ទំនង / Contact Information</h4>
                 <div class="row g-3 mb-4">
                     <div class="col-md-6">
-                        <label class="form-label">ទូរសព្ទផ្ទាល់ខ្លួន / Phone Number <span
-                                class="text-danger">*</span></label>
-                        <input type="tel" class="form-control" required>
+                        <label class="form-label">ទូរសព្ទផ្ទាល់ខ្លួន / Phone Number <span class="text-danger">*</span></label>
+                        <input type="tel" class="form-control" name="phone_number" pattern="[0-9]{9,10}" placeholder="e.g., 012345678" required>
+                        <div class="invalid-feedback">Please enter a valid phone number (9-10 digits).</div>
+                        <small class="text-muted">Format: 012345678 or 012 345 678</small>
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label">ទូរសព្ទអាណាព្យាបាល / Guardian Number <span
-                                class="text-danger">*</span></label>
-                        <input type="tel" class="form-control" required>
+                        <label class="form-label">ទូរសព្ទអាណាព្យាបាល / Guardian Number <span class="text-danger">*</span></label>
+                        <input type="tel" class="form-control" name="guardian_number" pattern="[0-9]{9,10}" placeholder="e.g., 012345678" required>
+                        <div class="invalid-feedback">Please enter a valid guardian phone number.</div>
                     </div>
 
                     <div class="col-12 mt-3">
-                        <h6 class="text-muted">Emergency Contact / ករណីបន្ទាន់</h6>
+                        <h6 class="text-muted fw-bold">Emergency Contact / ករណីបន្ទាន់</h6>
                     </div>
 
                     <div class="col-md-4">
                         <label class="form-label">ឈ្មោះ / Name</label>
-                        <input type="text" class="form-control">
+                        <input type="text" class="form-control" name="emergency_name" placeholder="e.g., John Doe">
                     </div>
                     <div class="col-md-4">
                         <label class="form-label">ត្រូវជា / Relationship</label>
-                        <input type="text" class="form-control">
+                        <input type="text" class="form-control" name="emergency_relationship" placeholder="e.g., Father, Mother">
                     </div>
                     <div class="col-md-4">
                         <label class="form-label">លេខទំនាក់ទំនង / Phone</label>
-                        <input type="tel" class="form-control">
+                        <input type="tel" class="form-control" name="emergency_phone" pattern="[0-9]{9,10}" placeholder="e.g., 012345678">
                     </div>
                     <div class="col-md-12">
                         <label class="form-label">កន្លែងធ្វើការ / Workplace</label>
-                        <input type="text" class="form-control">
+                        <input type="text" class="form-control" name="emergency_workplace" placeholder="e.g., Company name">
                     </div>
                 </div>
 
                 <h4 class="form-section-title">ឯកសារ / Documents</h4>
+                <div class="alert alert-info mb-4">
+                    <i class="fas fa-info-circle me-2"></i>
+                    All documents must be clear and legible. Maximum file size: 5MB each. Accepted formats: JPG, PNG, PDF.
+                </div>
+                
                 <div class="row g-3 mb-4">
                     <div class="col-md-6">
-                        <label class="form-label">អត្តសញ្ញាណប័ណ្ឌ (មុខ/ក្រោយ) <span
-                                class="text-danger">*</span><br><small class="text-muted">National ID
-                                (Front)</small></label>
-                        <input type="file" class="form-control" required>
+                        <label class="form-label">អត្តសញ្ញាណប័ណ្ឌ (មុខ) <span class="text-danger">*</span></label>
+                        <input type="file" class="form-control" name="id_front" accept="image/*,.pdf" required>
+                        <div class="invalid-feedback">Please upload front side of ID card.</div>
+                        <small class="file-upload-info">National ID Card (Front)</small>
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label">អត្តសញ្ញាណប័ណ្ឌ (មុខ/ក្រោយ) <span
-                                class="text-danger">*</span><br><small class="text-muted">National ID
-                                (Back)</small></label>
-                        <input type="file" class="form-control" required>
+                        <label class="form-label">អត្តសញ្ញាណប័ណ្ឌ (ក្រោយ) <span class="text-danger">*</span></label>
+                        <input type="file" class="form-control" name="id_back" accept="image/*,.pdf" required>
+                        <div class="invalid-feedback">Please upload back side of ID card.</div>
+                        <small class="file-upload-info">National ID Card (Back)</small>
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label">សញ្ញាប័ត្រទី១២ <span class="text-danger">*</span><br><small
-                                class="text-muted">High School Certificate</small></label>
-                        <input type="file" class="form-control" required>
+                        <label class="form-label">សញ្ញាប័ត្រទី១២ <span class="text-danger">*</span></label>
+                        <input type="file" class="form-control" name="high_school_cert" accept="image/*,.pdf" required>
+                        <div class="invalid-feedback">Please upload high school certificate.</div>
+                        <small class="file-upload-info">High School Certificate (Grade 12)</small>
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label">សៀវភៅគ្រួសារ <span class="text-danger">*</span><br><small
-                                class="text-muted">Family Book</small></label>
-                        <input type="file" class="form-control" required>
+                        <label class="form-label">សៀវភៅគ្រួសារ <span class="text-danger">*</span></label>
+                        <input type="file" class="form-control" name="family_book" accept="image/*,.pdf" required>
+                        <div class="invalid-feedback">Please upload family book.</div>
+                        <small class="file-upload-info">Family Book</small>
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label">រូបថត 4x6 <span class="text-danger">*</span><br><small
-                                class="text-muted">Picture 4x6</small></label>
-                        <input type="file" class="form-control" required>
+                        <label class="form-label">រូបថត 4x6 <span class="text-danger">*</span></label>
+                        <input type="file" class="form-control" name="photo_4x6" accept="image/*" required>
+                        <div class="invalid-feedback">Please upload 4x6 photo.</div>
+                        <small class="file-upload-info">Recent 4x6 Color Photo</small>
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label">សញ្ញាប័ត្រកុំព្យួទ័រ (Optional)<br><small class="text-muted">Computer
-                                Certificate</small></label>
-                        <input type="file" class="form-control">
+                        <label class="form-label">សញ្ញាប័ត្រកុំព្យូទ័រ (Optional)</label>
+                        <input type="file" class="form-control" name="computer_cert" accept="image/*,.pdf">
+                        <small class="file-upload-info">Computer Certificate (If available)</small>
                     </div>
                 </div>
 
                 <div class="scholarship-box d-none" id="scholarshipSection">
-                    <h4 class="form-section-title">
-                        ដាក់ពាក្យអាហារូបករណ៍ / Apply Scholarship
-                    </h4>
-
+                    <h4 class="form-section-title">ដាក់ពាក្យអាហារូបករណ៍ / Apply Scholarship</h4>
                     <div class="mb-4">
                         <div class="d-flex align-items-center mb-3 gap-2">
-                            <div class="icon-box pt-1 h2">
+                            <div class="icon-box">
                                 <i class="fas fa-graduation-cap"></i>
                             </div>
                             <div>
-                                <h5 class="mb-0 fw-bold text-primary">
-                                    Scholarship Application
-                                </h5>
-                                <small class="text-muted">
-                                    You are eligible because of your High School Grade.
-                                </small>
+                                <h5 class="mb-0 fw-bold text-primary">Scholarship Application</h5>
+                                <small class="text-muted">You are eligible because of your High School Grade.</small>
                             </div>
                         </div>
-
-                        <input class="form-check-input" type="checkbox" id="apply-scholarship">
-                        <label class="form-check-label" for="apply-scholarship">
-                            Apply For Scholarship
-                        </label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="apply-scholarship" name="apply_scholarship" value="true">
+                            <label class="form-check-label fw-bold" for="apply-scholarship">
+                                I want to apply for scholarship
+                            </label>
+                        </div>
                     </div>
                 </div>
 
-                <div class="p-3 bg-light border rounded">
+                <div class="p-3 bg-light border rounded mb-4">
                     <h5 class="mb-3">Payment / ការទូទាត់</h5>
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="payType" id="scanPay" checked>
-                        <label class="form-check-label" for="scanPay">Scan KHQR (ACLEDA / ABA)</label>
+                    <div class="alert alert-success">
+                        <i class="fas fa-dollar-sign me-2"></i>
+                        Application Fee: <strong>${{ application_fee }}</strong>
                     </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="payType" id="bankTransfer">
-                        <label class="form-check-label" for="bankTransfer">Pay Later</label>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="payment_method" id="scanPay" value="scan" checked required>
+                            <label class="form-check-label fw-bold" for="scanPay">
+                                Scan KHQR (ACLEDA / ABA)
+                            </label>
+                        </div>
+                        <small class="text-muted ms-4">Pay online via KHQR code</small>
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="payment_method" id="bankTransfer" value="later">
+                            <label class="form-check-label fw-bold" for="bankTransfer">
+                                Pay Later at University
+                            </label>
+                        </div>
+                        <small class="text-muted ms-4">Pay at university cashier within 7 days</small>
                     </div>
                 </div>
-                <div class="form-check mb-4 mt-4">
-                    <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                
+                <div class="form-check mb-4">
+                    <input class="form-check-input" type="checkbox" id="agreeTerms" name="terms_agreed" required>
                     <label class="form-check-label" for="agreeTerms">
                         ខ្ញុំបាទ/នាងខ្ញុំ សូមបញ្ជាក់ និងអះអាងថា រាល់ព័ត៌មានដែលបានផ្ដល់
                         និងឯកសារដែលបានភ្ជាប់ជា​មួយពាក្យសុំចូលរៀននេះ ពិតជាត្រឹមត្រូវ គ្រប់គ្រាន់ និងស្របច្បាប់។
@@ -449,20 +492,294 @@
                         I acknowledge that AUB reserves the right to reverse or vary any decision regarding admission
                         made on the basis of incomplete or fake certificate or information.
                     </label>
+                    <div class="invalid-feedback">You must agree to the terms and conditions.</div>
                 </div>
             </div>
 
             <div class="d-flex justify-content-between mt-5">
-                <button type="button" class="btn btn-nav btn-prev" id="prevBtn" onclick="changeStep(-1)"
-                    disabled>Back</button>
+                <button type="button" class="btn btn-nav btn-prev" id="prevBtn" onclick="changeStep(-1)" disabled>Back</button>
                 <button type="button" class="btn btn-nav btn-next" id="nextBtn" onclick="changeStep(1)">Next</button>
-                <button type="submit" class="btn btn-nav btn-submit d-none" id="submitBtn">Submit</button>
+                <button type="submit" class="btn btn-nav btn-submit d-none" id="submitBtn">Submit Application</button>
             </div>
-
         </form>
     </div>
-    <script src="{% static 'assets/js/main.js' %}"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{% static 'assets/js/address.js' %}"></script>
+    <script src="{% static 'assets/js/main.js' %}"></script>
+    
+    <script>
+        // Enhanced form handling to integrate with your existing JS
+        
+        // Wait for DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set max date for date of birth (must be at least 16 years old)
+            const dobInput = document.querySelector('input[name="date_of_birth"]');
+            if (dobInput) {
+                const today = new Date();
+                const maxDate = new Date(today.getFullYear() - 16, today.getMonth(), today.getDate());
+                dobInput.max = maxDate.toISOString().split('T')[0];
+            }
+            
+            // Initialize form if program is pre-selected via URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const programId = urlParams.get('program_id');
+            
+            // If program_id is provided in URL, update the form
+            if (programId) {
+                const majorSelect = document.getElementById('majorSelect');
+                const selectedProgramId = document.getElementById('selectedProgramId');
+                
+                // Find the option with matching data-program-id
+                for (let option of majorSelect.options) {
+                    const programIdAttr = option.getAttribute('data-program-id');
+                    if (programIdAttr === programId) {
+                        option.selected = true;
+                        
+                        // Update hidden field
+                        selectedProgramId.value = programId;
+                        
+                        // Trigger change event to update subjects
+                        const event = new Event('change');
+                        majorSelect.dispatchEvent(event);
+                        
+                        // Update degree select based on selected program
+                        const degreeSelect = document.getElementById('degreeSelect');
+                        const selectedOptionText = option.textContent.toLowerCase();
+                        
+                        if (selectedOptionText.includes('associate')) {
+                            degreeSelect.value = 'Associate';
+                        } else {
+                            degreeSelect.value = 'Bachelor';
+                        }
+                        
+                        // Trigger degree change to update majors
+                        const degreeEvent = new Event('change');
+                        degreeSelect.dispatchEvent(degreeEvent);
+                        
+                        break;
+                    }
+                }
+            }
+            
+            // Form submission handler
+            const form = document.getElementById('enrollmentForm');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    // Prevent default to validate first
+                    e.preventDefault();
+                    
+                    // Validate all steps
+                    let isValid = true;
+                    let firstInvalidStep = null;
+                    
+                    for (let i = 1; i <= 5; i++) {
+                        if (!validateStep(i)) {
+                            isValid = false;
+                            firstInvalidStep = i;
+                            break;
+                        }
+                    }
+                    
+                    if (!isValid) {
+                        // Go to first invalid step
+                        currentStep = firstInvalidStep;
+                        updateStepper();
+                        updateButtons();
+                        
+                        // Hide all steps, show current step
+                        for (let j = 1; j <= 5; j++) {
+                            document.getElementById('step' + j).classList.remove('active');
+                            document.getElementById('stepIndicator' + j).classList.remove('active');
+                        }
+                        document.getElementById('step' + currentStep).classList.add('active');
+                        document.getElementById('stepIndicator' + currentStep).classList.add('active');
+                        
+                        // Show validation errors
+                        const currentStepEl = document.getElementById('step' + currentStep);
+                        const firstInvalid = currentStepEl.querySelector('.is-invalid');
+                        if (firstInvalid) {
+                            firstInvalid.focus();
+                            firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                        
+                        // Show error message
+                        // alert('Please correct the errors below.');
+                        return;
+                    }
+                    
+                    // Before submitting, make sure we have the correct program ID
+                    const majorSelect = document.getElementById('majorSelect');
+                    const selectedOption = majorSelect.options[majorSelect.selectedIndex];
+                    const programId = selectedOption.getAttribute('data-program-id');
+                    const hiddenProgramInput = document.getElementById('selectedProgramId');
+                    
+                    if (programId && hiddenProgramInput) {
+                        hiddenProgramInput.value = programId;
+                    }
+                    
+                    // Show loading state
+                    const submitBtn = document.getElementById('submitBtn');
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Submitting...';
+                    
+                    // Submit the form
+                    this.submit();
+                });
+            }
+            
+            // Address same as current functionality
+            const sameAsCurrentCheckbox = document.getElementById('sameAsCurrent');
+            const permanentAddressFields = document.getElementById('permanentAddressFields');
+            
+            if (sameAsCurrentCheckbox) {
+                sameAsCurrentCheckbox.addEventListener('change', function() {
+                    if (this.checked) {
+                        // Copy values from current address to permanent address
+                        const currentFields = ['province', 'district', 'commune', 'village'];
+                        currentFields.forEach(field => {
+                            const currentField = document.getElementById(field);
+                            const permanentField = document.getElementById('permanent-' + field);
+                            if (currentField && permanentField && currentField.value) {
+                                permanentField.value = currentField.value;
+                                
+                                // Enable the field temporarily to set value
+                                permanentField.disabled = false;
+                                
+                                // Trigger change events to populate dependent fields
+                                if (field === 'province') {
+                                    const event = new Event('change');
+                                    permanentField.dispatchEvent(event);
+                                }
+                                
+                                // Disable after setting value
+                                permanentField.disabled = true;
+                                permanentField.style.opacity = '0.5';
+                            }
+                        });
+                    } else {
+                        // Enable permanent address fields
+                        const permanentSelects = permanentAddressFields.querySelectorAll('select');
+                        permanentSelects.forEach(select => {
+                            select.disabled = false;
+                            select.style.opacity = '1';
+                            
+                            // Clear values except country
+                            if (!select.id.includes('country')) {
+                                select.value = '';
+                            }
+                        });
+                    }
+                });
+            }
+            
+            // Custom validation for subject fields (only validate if they're enabled)
+            function validateStep(step) {
+                const stepEl = document.getElementById('step' + step);
+                const requiredFields = stepEl.querySelectorAll('[required]');
+                let isValid = true;
+                
+                for (let field of requiredFields) {
+                    // Skip validation if field is disabled
+                    if (field.disabled) {
+                        continue;
+                    }
+                    
+                    // Special handling for subject fields
+                    if ((field.id === 'subject1Select' || field.id === 'subject2Select') && 
+                        field.value === '' && !field.disabled) {
+                        isValid = false;
+                        field.classList.add('is-invalid');
+                        continue;
+                    }
+                    
+                    // Check if field has value
+                    let hasValue = false;
+                    if (field.type === 'checkbox') {
+                        hasValue = field.checked;
+                    } else if (field.type === 'file') {
+                        hasValue = field.files.length > 0;
+                    } else {
+                        hasValue = field.value && field.value.trim() !== '';
+                    }
+                    
+                    if (!hasValue) {
+                        isValid = false;
+                        field.classList.add('is-invalid');
+                    } else {
+                        field.classList.remove('is-invalid');
+                    }
+                }
+                
+                return isValid;
+            }
+            
+            // Override the existing validateCurrentStep function
+            window.validateCurrentStep = function() {
+                return validateStep(currentStep);
+            };
+            
+            // Initialize address sections after a short delay
+            setTimeout(() => {
+                if (typeof initAllAddressSections === 'function') {
+                    initAllAddressSections();
+                }
+            }, 500);
+        });
+        
+        // Enhanced changeStep function
+        function changeStep(direction) {
+            // Validate current step before proceeding forward
+            // if (direction === 1 && !validateCurrentStep()) {
+            //     // Show error message
+            //     alert('Please fill all required fields before proceeding.');
+            //     return;
+            // }
+            
+            // Hide current step
+            document.getElementById('step' + currentStep).classList.remove('active');
+            
+            // Change index
+            currentStep += direction;
+            
+            // Show new step
+            document.getElementById('step' + currentStep).classList.add('active');
+            
+            // Update UI
+            updateStepper();
+            updateButtons();
+            
+            // Scroll to top of form for better UX
+            document.querySelector('.form-container').scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'start' 
+            });
+        }
+        
+        // Export functions to global scope for use in inline event handlers
+        window.changeStep = changeStep;
+        window.checkScholarship = checkScholarship;
+        window.hideGradeAlert = hideGradeAlert;
+        
+        // Function to handle program/major selection
+        function handleMajorSelection() {
+            const majorSelect = document.getElementById('majorSelect');
+            const selectedOption = majorSelect.options[majorSelect.selectedIndex];
+            const programId = selectedOption.getAttribute('data-program-id');
+            const hiddenProgramInput = document.getElementById('selectedProgramId');
+            
+            if (programId && hiddenProgramInput) {
+                hiddenProgramInput.value = programId;
+            }
+        }
+        
+        // Add event listener to major select
+        document.addEventListener('DOMContentLoaded', function() {
+            const majorSelect = document.getElementById('majorSelect');
+            if (majorSelect) {
+                majorSelect.addEventListener('change', handleMajorSelection);
+            }
+        });
+    </script>
 </body>
 </html>

@@ -10,6 +10,7 @@ body {
     background-color: #f8f9fa;
 }
 
+
 .navbar {
     background-color: var(--aub-blue);
     padding: 15px 0;
@@ -46,7 +47,7 @@ body {
     color: white;
     padding: 120px 0 60px;
     margin-top: -76px;
-    padding-top: 170px;
+    /* padding-top: 170px; */
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -125,9 +126,11 @@ body {
     flex-wrap: wrap;
     gap: 10px;
     margin-top: 20px;
+
 }
 
 .filter-tab {
+    text-decoration: none;
     padding: 10px 25px;
     background: white;
     border: 2px solid var(--aub-blue);
@@ -158,8 +161,12 @@ body {
     gap: 10px;
     margin-top: 20px;
 }
+a{
+    text-decoration: none !important;
+}
 
 .faculty-chip {
+    
     padding: 8px 20px;
     background: var(--light-blue);
     border: 2px solid var(--light-blue);

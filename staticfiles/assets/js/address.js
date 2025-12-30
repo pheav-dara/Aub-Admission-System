@@ -6,18 +6,47 @@ let addressData = {
     villages: null
 };
 
+function waitForJsYaml(maxAttempts = 10, interval = 100) {
+    return new Promise((resolve, reject) => {
+        let attempts = 0;
+        
+        const checkJsYaml = () => {
+            attempts++;
+            if (typeof jsyaml !== 'undefined') {
+                resolve(jsyaml);
+            } else if (attempts >= maxAttempts) {
+                reject(new Error('jsyaml not loaded after maximum attempts'));
+            } else {
+                setTimeout(checkJsYaml, interval);
+            }
+        };
+        
+        checkJsYaml();
+    });
+}
+
 // 1. Helper to fetch and parse YAML
 async function fetchYaml(fileName) {
     try {
-        // Use the path from Django
-        const basePath = window.staticBase || '/static/';
-        const response = await fetch(`${basePath}assets/data/${fileName}`);
-        // ... rest of the code
+        // Wait for jsyaml
+        if (typeof jsyaml === 'undefined') {
+            console.error('jsyaml not loaded');
+            return null;
+        }
+        
+        const response = await fetch(`/static/assets/data/${fileName}`);
+        if (!response.ok) {
+            console.warn(`File not found: ${fileName}`);
+            return null;
+        }
+        const text = await response.text();
+        return jsyaml.load(text);
     } catch (e) {
-        console.error("Error loading YAML:", e);
+        console.error(`Error loading ${fileName}:`, e);
         return null;
     }
 }
+
 
 // 2. Specialized Populate function for Province
 function populateProvinceDropdown(selectEl, data) {
@@ -212,7 +241,7 @@ async function initCurrentAddressLogic() {
         // Load Provinces
         console.log("Loading provinces...");
         if (!addressData.provinces) {
-            addressData.provinces = await fetchYaml('./data/provinces.yml');
+            addressData.provinces = await fetchYaml('provinces.yml');
         }
 
         if (!addressData.provinces || !addressData.provinces.provinces) {
